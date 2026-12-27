@@ -10,5 +10,6 @@ Copyright © 2026 Rainb0W274. The following terms apply to original contribution
 
 The `license` field in the citation file describes the software. The distribution carries aggregate evidence for verification. No blanket software license is asserted over provider data, facts, derived numerical tables, or third-party text, fonts, graphics and marks. Preserve the data citations and check source terms before redistributing derived data. Dependency licenses remain with their respective authors. Raw products and model weights are excluded.
 
-**Suggested figure credit**  
+**Suggested figure credit**
+
 Rainb0W274, *When local gains vanish in 360-day InSAR displacement forecasts*, InSAR-STFormer 0.19.0, figure number as shown, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Include the original source link and describe any adaptations. The license is not an endorsement of an adaptation.

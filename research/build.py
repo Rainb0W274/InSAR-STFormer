@@ -13,7 +13,9 @@ from xml.sax.saxutils import escape
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent
 sys.path.insert(0, str(BASE))
+sys.path.insert(0, str(ROOT))
 import graphics
+import report as audit_report
 
 getcontext().prec = 42
 PINS = {
@@ -80,6 +82,7 @@ def decompose(w: dict) -> tuple[list[dict], dict]:
 
 def check_window(w: dict, schedule: dict) -> tuple[list, list, list]:
     """Independently recompute the 118 paired directions per origin from seed summaries."""
+    audit_report.compare(w)
     records, groups = decompose(w)
     pairs, cells = [], []
     z = w["stats"]

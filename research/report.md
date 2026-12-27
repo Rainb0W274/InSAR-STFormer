@@ -47,9 +47,9 @@ Table 1. Exploratory results. H1 to H3 followed earlier development inspections.
 
 ### 3.1   Information available to a forecast
 
-The North China Plain (NCP) series contains vertical estimates derived from ascending observations in the Wu v1 archive [9,10]. It uses a January 2015 reference. Month-end assignment is a modeling convention for monthly estimates. The processing includes external geodetic control. Marand uses the descending 079D_05210_131313 frame from the December 2025 export of the CEDA v1.0 archive [11,12]. Positive line-of-sight change denotes shortening toward the sensor. The two quantities retain their own signs and references. We fitted and evaluated them separately.
+North China Plain (NCP) vertical estimates use ascending observations, January 2015 as time reference and GNSS control [9,10]. We interpret subsidence as negative. Horizontal motion can affect these estimates. We assign monthly estimates to month ends. Marand uses descending frame 079D_05210_131313, exported December 2025 and catalogued May 2026 [11,12]. We assume frame-relative line-of-sight shortening is positive. Reference motion can affect increments. We kept native signs and fitted each product separately.
 
-At each site, nine past endpoints define eight consecutive 90-day increments. We forecast the next four increments jointly. Exact dates require one native observation. Linear interpolation between dates requires both supports. We disallow gaps over 90 days and declared discontinuities. Zero displacement is valid. Histories must be complete by the origin, assuming no additional publication delay. The predictor uses no external driving variables.
+Eight consecutive 90-day increments predict four jointly. Endpoints use exact observations or linear interpolation. Separately for history and labels, every native sample from the first left to the final right support must be finite, including unused interior dates. Intervals cannot exceed 90 days. Every Marand gap flag in that span must be zero. Zero displacement is valid. Zero publication lag defines the retrospective calendar. No external drivers enter the forecast.
 
 | Product and origin | Day 360 | Last native support | History | Scored | Blocks |
 |---|---|---|---|---|---|
@@ -64,7 +64,7 @@ Table 2. Evaluation in execution order. Counts are site-origin records. Blocks s
 
 NCP training origins fell on 30 September in 2017-2020. Development used 2021 and 2022. Marand used 28 February 2018 and 23 February 2019 for training, then 1 March 2020 and 24 February 2021 for development. Only mature training labels entered fitting. We selected the candidate after development, froze the design locally and used one scoring pass. There was no public preregistration timestamp.
 
-History eligibility determined the graph, centering and predictions. The common scoring subset required all four outcomes. Earlier target periods share 13 and 30 native timestamps with the next histories in NCP and Marand. We sealed each earlier forecast before admitting its successor's history, kept parameters fixed and sealed all forecasts before requesting evaluation labels. This order limits downstream leakage [13]. NCP development extended to 30 September 2023, later than both Marand test origins. The design therefore supplies a separate temporal holdout within each archive, with no common prospective issue date.
+History eligibility determined the graph, centering and predictions. The common scoring subset required all four outcomes. Earlier label checks share 13 and 30 native dates with the next history checks in NCP and Marand. We sealed each earlier forecast before admitting its successor's history, kept parameters fixed and sealed all forecasts before requesting evaluation labels. This order limits downstream leakage [13]. NCP development extended to 30 September 2023, later than both Marand test origins. The design therefore supplies a separate temporal holdout within each archive, with no common prospective issue date.
 
 <!-- page -->
 
@@ -138,9 +138,9 @@ Table 3. Selected interpretable comparators. Lower MAE is better. Dates identify
 
 ### 6.2   Which comparisons survived?
 
-F.LM improved on F in every cell. However, both the median and zero change achieved lower net MAE on three dates. HGB also beat F.LM in net MAE on three dates, with a different exception. At the later NCP origin, the 0.00737 mm gain over F accompanied an 18.706 mm loss to D. Even a favorable comparison with the starting forecast can coexist with a large deficit against a simpler alternative.
+F.LM improved on F in all eight cells. Five block resampling ranges spanned zero. F had higher net MAE than D at every origin. Both the median and zero change achieved lower net MAE than F.LM on three dates. HGB also beat F.LM in net MAE on three dates, with a different exception. At the later NCP origin, the 0.00737 mm gain over F accompanied an 18.706 mm loss to D. Even a favorable comparison with the starting forecast can coexist with a large deficit against a simpler alternative.
 
-F.LM beat 11 references on both metrics at both NCP dates and five at both Marand dates. The intersection contained four names. Development had already failed 50 conditions despite beating 17 references throughout. Its origins informed selection. The change in counts alone cannot diagnose overfitting.
+In Table 3 order, 2, 34, 8 and 1 references beat F.LM on both metrics at a given origin. These counts are descriptive. F.LM beat 11 references on both metrics at both NCP dates and five at both Marand dates. The intersection contained four names. Development had already failed 50 conditions despite beating 17 references throughout. Its origins informed selection. The change in counts alone cannot diagnose overfitting.
 
 <!-- page -->
 
@@ -174,7 +174,7 @@ Let b be the mean signed net error, and b(k) the mean in block k, recomputed on 
 
 ![Figure 4. Signed bias and the registered squared-error components. This display was prepared after scoring. Each group shows the two ridge backgrounds and the candidate. Columns report signed bias, MAE and MSE components in physical units.](figures/04_errors.svg)
 
-At NCP 2024, moving from F to F.LM reduced the between-block component from 369.37 to 273.05 mm² and the within-block component from 248.09 to 159.32 mm². The regional term changed from 4,839.58 to 4,839.60 mm² and accounted for 91.80% of F.LM net MSE. D had a much smaller regional term of 2,586.17 mm². The starting forecast already carried a large signed error.
+At NCP 2024, moving from F to F.LM reduced the between-block component from 369.37 to 273.05 mm² and the within-block component from 248.09 to 159.32 mm². The regional term changed from 4,839.58 to 4,839.60 mm² and accounted for 91.80% of F.LM net MSE. D had a much smaller regional term of 2,586.17 mm². Among scored sites, mean observed change was −47.215 mm and F.LM predicted +22.353 mm, a bias of +69.567 mm calculated from unrounded means. These are grid averages relative to the product reference.
 
 Across F.G and F.LM, replacing only the within-block source reduced the seed-averaged within-block component on every date (Table 4). The change was uneven across runs. On Marand 2022 the reductions were −1.028, −0.513 and +3.544 mm². Only the third run improved this component.
 
@@ -199,11 +199,11 @@ Table 4. Post-hoc view of F.G minus F.LM. Within-block net MSE is in mm². All g
 
 ### 8.3   Why the scoring population matters
 
-If a net correction d sums to zero over all histories U, its mean over scored sites S is minus the sum of d over the omitted sites divided by the size of S. At NCP 2024, 15 histories lacked complete labels. For F.G and F.LM, A equalled positive b at recorded precision in each run. Their 0.0000521 mm net difference came entirely from the scored mean. Only 3 of 36 blocks favored F.LM. The resampling range was −0.00044 to +0.00075 mm. At NCP 2023, 35 of 36 blocks favored it and the range was +0.13864 to +0.26820 mm. A positive sign can have very different empirical support. Against F at NCP 2024, by contrast, F.LM removed a remainder of 0.007542 mm while increasing the absolute bias by 0.000170 mm. The balance explains its small net gain over F.
+If a net correction d sums to zero over all histories U, its mean over scored sites S is minus the sum of d over the omitted sites divided by the size of S. At NCP 2024, 15 histories lacked complete labels. For F.G and F.LM, A equalled positive b at recorded precision in each run. Their 0.0000521 mm net difference came entirely from the scored mean. Only 3 of 36 blocks cleared the gain threshold. The other 33 can include ties. At least 21 blocks were complete. If both errors are nonnegative throughout a complete block, equal block means force equal net MAE there. The resampling range was −0.00044 to +0.00075 mm. At NCP 2023, 35 blocks favored it (+0.13864 to +0.26820 mm). Against F at NCP 2024, by contrast, F.LM removed a remainder of 0.007542 mm while increasing the absolute bias by 0.000170 mm. The balance explains its small net gain over F.
 
 ### 8.4   Why the time horizon matters
 
-At Marand 2022 all histories were scored. Against D, F.LM reduced the sum of four step MAEs by 0.663603 mm. Cancellation T fell from 45.694071 to 38.271766 mm. The net gain was therefore 0.663603 − 7.422305 = −6.758702 mm. Improving step accuracy alone can worsen the forecast of net change.
+At Marand 2022 all histories were scored. Against D, F.LM improved steps 1 and 4 and worsened steps 2 and 3. The sum of step MAEs fell by 0.663603 mm. Cancellation T fell from 45.694071 to 38.271766 mm. The net gain was therefore 0.663603 − 7.422305 = −6.758702 mm. Improving step accuracy alone can worsen the forecast of net change.
 
 <!-- page -->
 
@@ -223,7 +223,7 @@ The stringent primary rule expresses uniform superiority. One near-duplicate or 
 
 ### 9.3   Limits of the evidence
 
-We have two later origins per product, reused locations and overlapping histories. Increasing the frequency of development replays gave 25 mature forecasts for direct ridge in NCP, up from three. Marand remained at one. The information available to calibrate decisions was more limited still. Seeds quantify training variability. Neither a count of sites nor resampling supplies additional independent years. Native pixels span different ground distances between products. A different reference or sampling mask can alter a regional mean. Upstream inversion, filtering and quality selection may have used later observations. We lack as-issued historical snapshots. The results do not identify hydrological causes or the effect of a specific processing step. Reserved spatial areas remained outside the analysis.
+We have two later origins per product, reused locations and overlapping histories. Increasing the frequency of development replays gave 25 mature forecasts for direct ridge in NCP, up from three. Marand remained at one. The information available to calibrate decisions was more limited still. Seeds quantify training variability. Neither a count of sites nor resampling supplies additional independent years. The NCP core spans 114.30–115.50°E, 36.35–37.55°N. Marand spans 45.25–46.25°E, 37.95–38.95°N. Full blocks span about 19.2 × 24.0 and 21.8 × 27.8 km respectively. Equal site weights describe these cores only. A different reference or sampling mask can alter a regional mean. Upstream inversion, filtering and quality selection may have used later observations. We lack as-issued historical snapshots. The results do not identify hydrological causes or the effect of a specific processing step. Reserved spatial areas remained outside the analysis.
 
 <!-- page -->
 

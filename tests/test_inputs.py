@@ -158,6 +158,34 @@ class TestInputs(unittest.TestCase):
                 self.assertTrue(np.isnan(target["y"][lost]).all())
                 np.testing.assert_array_equal(target["y"][~lost], lab["y"][~lost])
 
+    def test_non_bracketing_epoch_still_controls_label_eligibility(self):
+        for source, origin, interior in (("marand", "2022-02-19", "2022-03-03"),
+                                         ("ncp", "2024-09-30", "2024-10-31")):
+            p = meta.entry(source, True)
+            args = p, None, "test", origin
+            h = inputs.read(*args, "history")
+            ids = h["ids"]
+            req = inputs.support(p, "test", origin, "label")
+            idx = p["dates"].index(interior)
+            self.assertNotIn(idx, req["left"] + req["right"])
+            self.assertTrue(req["first"] < idx < req["last"])
+            original = storage._load(p, None, req)
+            baseline = inputs.read(*args, "label", ids)
+            constant = np.flatnonzero(ids == 4*48+5).item()
+            self.assertTrue(baseline["supervision"][constant])
+            for flag in ([False, True] if source == "marand" else [False]):
+                z, gaps = (v.copy() for v in original)
+                if flag:
+                    gaps[idx-req["first"], 1, 1] = 1
+                else:
+                    z[idx-req["first"], 1, 1] = np.nan
+                with patch.object(storage, "_load", return_value=(z, gaps)):
+                    result = inputs.read(*args, "label", ids)
+                np.testing.assert_array_equal(ids, result["ids"])
+                self.assertFalse(result["supervision"][constant])
+                self.assertTrue(np.isnan(result["y"][constant]).all())
+                self.assertEqual(baseline["supervision"].sum()-1, result["supervision"].sum())
+
     def test_local_interpolation(self):
         days, ticks = np.array([0, 60, 120, 180]), np.array([0, 90, 180])
         z = np.array([[1., 13., 7., 4.]] * 2).T

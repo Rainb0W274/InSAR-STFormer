@@ -2,7 +2,7 @@
 
 [Technical report](report.pdf) · [Editable text](report.md) · [中文摘要](SUMMARY.zh.md) · [Research ledger](evidence.csv) · [Methods](../METHODS.md) · [Data attribution](../SOURCES.md)
 
-**The candidate beat its own background at all four later origins on both metrics. It also lost 146 of 368 required comparisons.** In a matched substitution, block-centered training lowered the average within-block squared error at each origin. Net absolute error improved twice. At the second North China Plain origin, the improvement was only 0.0000521 mm and only 3 of 36 blocks favored the change.
+**The candidate beat its own background at all four later origins on both metrics. It also lost 146 of 368 required comparisons.** In a matched substitution, block-centered training lowered the average within-block squared error at each origin. Net absolute error improved twice. At the second North China Plain origin, the improvement was only 0.0000521 mm and 3 of 36 blocks exceeded the gain threshold. The other 33 can include ties.
 
 ![Within-block squared error fell at all four origins while net MAE increased at two.](figures/overview.svg)
 

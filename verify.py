@@ -5,6 +5,9 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 
 def check(base: Path, manifest: str) -> int:
@@ -17,16 +20,18 @@ def check(base: Path, manifest: str) -> int:
     if not files or manifest in files:
         raise ValueError("Invalid inventory")
     for key, digest in files.items():
+        if manifest == "complete.json" and (Path(key).name != key or ":" in key):
+            raise ValueError("Invalid run filename")
         p = base / key
         if (not p.is_relative_to(base) or not p.is_file() or p.resolve() != p or
                 p.relative_to(base).as_posix() != key or
                 sha256(p.read_bytes()).hexdigest() != digest):
             raise ValueError(f"Missing or changed file {key}")
     if manifest == "complete.json":
-        if ({p.name for p in base.iterdir()} != {*files, manifest} or
-                not {"environment.json", "sources.json", "validation-windows.json"} <= files.keys()
-                or fields["new_blind_test"] is not False):
+        if {p.name for p in base.iterdir()} != {*files, manifest}:
             raise ValueError("Unexpected or incomplete run")
+        from ci.receipts import audit
+        audit(base, fields)
     return len(files)
 
 

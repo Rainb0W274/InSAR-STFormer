@@ -2,7 +2,7 @@ name: InSAR-STFormer CPU reproducibility
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -37,13 +37,52 @@ jobs:
         run: uv python install 3.11.15
       - name: Recalculate the bundled study tables using only the standard library
         run: uv run --managed-python --offline --no-project --python 3.11.15 python -I -B -S -X utf8 ci/check.py
+      - name: Verify the distribution and rebuild figures and tables
+        run: |
+          uv run --managed-python --offline --no-project --python 3.11.15 python -I -B -S -X utf8 verify.py
+          uv run --managed-python --offline --no-project --python 3.11.15 python -I -B -S -X utf8 ci/check_publication.py
       - name: Install the locked CPU wheels
         run: uv sync --managed-python --python 3.11.15 --locked --no-install-project --no-build --extra cpu
       - name: Verify synthetic inputs, controls and scoring
         run: uv run --offline --no-sync python -I -B -X utf8 test.py
       - name: Train and score the full artificial experiment
-        if: runner.os == 'Linux'
+        if: github.event_name != 'pull_request' || runner.os == 'Linux'
         run: uv run --offline --no-sync python -I -B -X utf8 run.py synthetic --out runs/ci
-      - name: Check the artificial run inventory and event order
-        if: runner.os == 'Linux'
-        run: uv run --offline --no-sync python -I -B -S -X utf8 ci/check.py --run runs/ci
+      - name: Audit the receipts and test rehashed contradictions
+        if: github.event_name != 'pull_request' || runner.os == 'Linux'
+        run: |
+          uv run --offline --no-sync python -I -B -S -X utf8 ci/check.py --run runs/ci
+          uv run --offline --no-sync python -I -B -S -X utf8 ci/faults.py runs/ci
+      - name: Transfer audited artificial records only
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: artificial-${{ matrix.os }}
+          path: |
+            runs/ci/*.json
+            runs/ci/*.csv
+          if-no-files-found: error
+          retention-days: 3
+
+  compare:
+    if: github.event_name != 'pull_request'
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: artificial-*
+          path: runs/matrix
+          digest-mismatch: error
+      - name: Compare synthetic inputs, loss traces, forecasts and paired outcomes
+        run: python3 -I -B -S -X utf8 ci/matrix.py runs/matrix --out runs/comparison.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: synthetic-comparison
+          path: runs/comparison.json
+          if-no-files-found: error
+          retention-days: 3

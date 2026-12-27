@@ -10,6 +10,8 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from insar_stformer import contract
 PINS = {"validation": "b46d3d58f9adef9eae1dc8632a8acd18e42e435a37115f78fb092fa391e88725",
         "test": "5b601ecc27afcb5bb86ca0d07e7e79fff2a2000e5e581c2a1587a6fe00031e14"}
 EPS, TOL = Decimal("1e-10"), Decimal("1e-9")
@@ -29,20 +31,94 @@ def load(path: Path, pin: str):
     return json.loads(raw, parse_float=Decimal)
 
 
+def direction(value):
+    return int(value > EPS) - int(value < -EPS)
+
+
+def components(data):
+    """Validate the per-seed spatial identities and their aggregates."""
+    keys = ("region", "between", "within", "mse")
+    for row in [*data["seeds"], data]:
+        check(all(row[k] >= 0 for k in keys)
+              and abs(sum(row[k] for k in keys[:3]) - row["mse"]) <= TOL
+              and len(row["cumulative"]) == 4 and all(q >= 0 for q in row["cumulative"])
+              and abs(row["cumulative"][-1] - row["net"]) <= TOL,
+              "Invalid spatial or cumulative components")
+    for k in keys:
+        check(abs(sum(s[k] for s in data["seeds"])/len(data["seeds"]) - data[k]) <= TOL,
+              "Spatial mean drift")
+    for seed in data["seeds"]:
+        check(abs(seed["bias"]**2 - seed["region"]) <= TOL, "Seed bias mismatch")
+    for j, q in enumerate(data["cumulative"]):
+        check(abs(sum(s["cumulative"][j] for s in data["seeds"])/len(data["seeds"]) - q)
+              <= TOL, "Cumulative mean drift")
+
+
+def paired(detail, left, right):
+    """Broadcast singleton baselines exactly as in the frozen comparisons."""
+    count = max(len(left), len(right))
+    gains = [right[i % len(right)] - left[i % len(left)] for i in range(count)]
+    check(len(detail["seeds"]) == count and len(detail["signs"]) == count
+          and all(abs(x-y) <= TOL and direction(x) == direction(y) == sign
+                  for x,y,sign in zip(gains, detail["seeds"], detail["signs"], strict=True))
+          and abs(min(gains) - detail["minimum"]) <= TOL
+          and abs(max(gains) - detail["maximum"]) <= TOL
+          and Decimal(detail["low"]).is_finite() and Decimal(detail["high"]).is_finite()
+          and detail["low"] <= detail["high"], "Invalid seed or interval evidence")
+
+
+def factorial(z):
+    """Check both paths through the two by two component substitutions."""
+    check(set(z.get("factorial", {})) == {"D", "F"}, "Missing decomposition")
+    for head in ("D", "F"):
+        for m in KEYS:
+            a,b,d,e = (z["methods"][head+"."+tag][m] for tag in ("L","LM","LC","G"))
+            between, within = [a-b, d-e], [a-d, b-e]
+            row = z["factorial"][head][m]
+            check(abs(row["total"] - (a-e)) <= TOL
+                  and abs(row["interaction"] - (between[1]-between[0])) <= TOL,
+                  "Invalid factorial totals")
+            for i,(k,values) in enumerate((("between",between), ("within",within))):
+                check(abs(row["shares"][i]-sum(values)/2) <= TOL
+                      and all(abs(x-y) <= TOL for x,y in zip(row[k], values, strict=True)),
+                      "Invalid factorial path")
+
+
 def compare(w):
     """Independently average seed losses before pairing the two methods."""
     z = w["stats"]
     methods = z["methods"]
-    check(z["coverage"]["passed"] and len(methods) == 51 and len(z["primary"]) == 46
-          and len(z["secondary"]) == 13, "Incomplete support or roster")
+    cov = z["coverage"]
+    h, n, blocks = (z[k] for k in ("history", "n", "blocks"))
+    b25, smallest = cov["blocks25"], cov["smallest_history_block"]
+    check(all(type(k) is int for k in (h, n, blocks, b25, smallest))
+          and 500 <= n <= h and 4 <= b25 <= blocks and 9 <= smallest <= h
+          and b25 * 25 + blocks - b25 <= n and smallest * blocks <= h
+          and cov == dict(history=h, n=n, blocks=blocks, blocks25=b25,
+                          smallest_history_block=smallest, passed=True, reasons=[])
+          and cov["passed"] is True, "Inconsistent coverage counts")
+    check(set(methods) == set(contract.OUTPUTS) and set(z["primary"]) == set(contract.REFS)
+          and set(z["secondary"]) == {f"{a} vs {b}" for a,b in contract.SECOND},
+          "Incomplete roster")
     mean = {}
     n = 0
     for name, data in methods.items():
         seeds = data["seeds"]
-        expected = [43] if name == "hgb" else [None] if len(seeds) == 1 else [42, 123, 2026]
+        expected = [43] if name == "hgb" else [None] if name in contract.ONE else [42, 123, 2026]
         check([s["seed"] for s in seeds] == expected, "Seed identifiers")
         n += len(seeds)
+        components(data)
+        for row in [*seeds, data]:
+            check(len(row["by_step"]) == 4 and all(x >= 0 for x in row["by_step"])
+                  and abs(sum(row["by_step"]) - 4 * row["step"]) <= TOL,
+                  "Step MAE inconsistent with four intervals")
+        for i, value in enumerate(data["by_step"]):
+            check(abs(sum(s["by_step"][i] for s in seeds)/len(seeds) - value) <= TOL,
+                  "Interval means disagree with seeds")
+        check(abs(sum(s["bias"] for s in seeds)/len(seeds) - data["bias"]) <= TOL,
+              "Bias disagrees with seeds")
         for m in KEYS:
+            check(data[m+"_seeds"] == [s[m] for s in seeds], "Wrong seed loss vector")
             values = [Decimal(s[m]) for s in seeds]
             check(all(v.is_finite() and v >= 0 for v in values), "Invalid loss")
             value = sum(values)/len(values)
@@ -56,12 +132,19 @@ def compare(w):
             for name, scores in z[family].items():
                 a, b = ("F.LM", name) if family == "primary" else name.split(" vs ")
                 gain = mean[b, m] - mean[a, m]
-                check(abs(gain-scores[m]["gain"]) <= TOL and (gain > EPS) == scores[m]["win"],
+                check(abs(gain-scores[m]["gain"]) <= TOL
+                      and direction(gain) == direction(scores[m]["gain"])
+                      and (gain > EPS) is scores[m]["win"]
+                      and 0 <= scores[m]["block_wins"] <= blocks,
                       "Inconsistent contrast")
+                paired(scores[m], methods[a][m+"_seeds"], methods[b][m+"_seeds"])
+                if family == "secondary" and a == "F.LM" and b in z["primary"]:
+                    check(z["primary"][b][m] == scores[m], "Duplicate contrast disagreement")
                 if family == "primary":
                     wins += gain > EPS
                     losses += gain < -EPS
         totals.append((mean["F.LM", m], wins, losses, 46-wins-losses))
+    factorial(z)
     return totals
 
 
@@ -69,7 +152,6 @@ def build(run: Path | None):
     mode, roles = "bundled aggregates", list(PINS)
     if run:
         run = run.resolve(strict=True)
-        sys.path.insert(0, str(ROOT))
         import verify
         verify.check(run, "complete.json")
         rec = json.loads((run/"complete.json").read_bytes())
@@ -125,6 +207,7 @@ def build(run: Path | None):
 
 
 def html_page(mode, body):
+    scope = "ARTIFICIAL INPUTS" if mode.startswith("synthetic") else "FIXED ARCHIVE"
     return """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InSAR-STFormer | Paired forecast errors</title><style>
@@ -138,7 +221,7 @@ tr:nth-child(even){border-bottom:1px solid #c8d3d5}tr:nth-child(4n+1),tr:nth-chi
 .bar{display:flex;min-width:120px;height:12px;background:#d7dce1}
 i{background:#007767}b{background:#ba472b}em{background:#a4acb7}
 @media print{body{margin:auto;padding:0;font-size:12px}table{font-size:11px}*{print-color-adjust:exact}}
-</style><main><small>InSAR-STFormer / FIXED ARCHIVE / """ + html.escape(mode) + """</small>
+</style><main><small>InSAR-STFormer / """ + scope + " / " + html.escape(mode) + """</small>
 <h1>How often did F.LM reduce forecast error?</h1>
 <p>Each bar compares the same 46 controls at a single origin. Teal shows wins,
 rust shows losses and grey shows ties. The rule requires all 368 wins per stage.

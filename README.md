@@ -6,7 +6,7 @@
 
 ![Within-block error decreased at all four origins while net MAE increased at two.](research/figures/overview.svg)
 
-A model can improve the local pattern while leaving the regional mean wrong. In this matched comparison, the local component improved in all four later windows. Net MAE improved twice. One improvement was just 0.000052 mm, with only 3 of 36 blocks favoring the change. The report explains how averaging and cancellation affect the result.
+A model can improve the local pattern while leaving the regional mean wrong. In this matched comparison, the local component improved in all four later windows. Net MAE improved twice. One improvement was just 0.000052 mm, with 3 of 36 blocks exceeding the gain threshold. The other 33 include possible ties. The report explains how averaging and cancellation affect the result.
 
 [中文操作说明](README.zh.md) · [Verification results](VALIDATION.md) · [Experimental design](METHODS.md) · [Sources and terms](SOURCES.md) · [Attribution and release status](CITATION.md)
 
@@ -26,7 +26,7 @@ To inspect a completed run, use `python -I -B report.py --run runs/RUN_NAME --ht
 
 ## Start with no observations
 
-Use a fresh directory, [uv](https://docs.astral.sh/uv/) and a shell in this folder. Python 3.11.15 and dependencies are locked in the distribution. Initial installation needs network access or a populated uv cache. With a verified local Python 3.11 installation you can check the supplied archive inventory before training. The inventory command is for the extracted candidate ZIP. The source tree alone omits the generated MANIFEST.json, so start at the test command there.
+Use a fresh directory, [uv](https://docs.astral.sh/uv/) and a shell in this folder. Python 3.11.15 and dependencies are locked in the distribution. Initial installation needs network access or a populated uv cache. With a verified local Python 3.11 installation you can check the supplied archive inventory before training. The repository and the extracted distribution both include MANIFEST.json. A successful check verifies file consistency. Authenticate the checkout or distribution separately.
 
 ```sh
 python -I -B verify.py
@@ -67,7 +67,7 @@ This command obtains missing originals, checks both files, fits all methods from
 | CPU development comparison, report deviations | `uv run --frozen --extra cpu python -I -B run.py portable --download` |
 | Check a completed output inventory | `python -I -B verify.py --run runs/RUN_NAME` |
 
-On other hardware, start with the CPU synthetic mode. The CPU lock covers Windows x86-64, Linux x86-64 and macOS arm64. The current version was exercised on Windows and Linux under WSL2. macOS is configured for CI and remains untested locally. CPU portable mode has no path to the later observations. Its numerical match must be read from the comparison report and cannot certify a reference GPU run.
+On other hardware, start with the CPU synthetic mode. The CPU lock covers Windows x86-64, Linux x86-64 and macOS arm64. Windows and Linux under WSL2 were exercised locally. The [CI workflow](ci/README.md) also targets Apple Silicon. CPU portable mode has no path to the later observations. Its numerical match must be read from the comparison report and cannot certify a reference GPU run.
 
 The original archives require 554,513,636 bytes together, plus environment, cache, working memory and outputs. The CUDA wheel and its cached copy require several additional GB. Use these relative filenames for an offline mirror, or pass an absolute canonical `--data` directory. No extraction is required.
 
@@ -90,4 +90,4 @@ Every run has a fresh UTC directory under `runs/` or a previously absent `--out`
 
 No point histories, per-site identifiers, model weights or raw arrays are distributed or saved by the training command. Keep local receipts private until reviewed. The checksum file detects accidental changes relative to its recorded contents. Verify the archive digest through a trusted channel for provenance.
 
-This local candidate contains the entire **frozen H4 training and evaluation path**. Earlier development searches, retired pipelines and the original blind custody mechanism are outside its scope. [MIT](LICENSE) covers the original software. The original report and figures use [CC BY 4.0](RIGHTS.md). No archival DOI or public release is claimed.
+This release candidate contains the entire **frozen H4 training and evaluation path**. Earlier development searches, retired pipelines and the original blind custody mechanism are outside its scope. [MIT](LICENSE) covers the original software. The original report and figures use [CC BY 4.0](RIGHTS.md). No archival DOI or public release is claimed.
