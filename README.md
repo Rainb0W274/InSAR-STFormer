@@ -1,28 +1,24 @@
 # InSAR-STFormer
 
-[中文](README.zh.md) · [Technical report](research/report.pdf) · [Figures and tables](research/README.md) · [61 research records](research/evidence.csv) · [AI use](AI_USE.md) · [Citation](CITATION.md)
+[中文](README.zh.md) · **[Key findings and figures](KEY_FINDINGS.md)** · [Technical report](research/report.pdf) · [Tables](research/README.md) · [Research log](research/evidence.csv) · [AI use](AI_USE.md) · [Citation](CITATION.md)
 
-**When does a better local forecast reduce the error in 360-day displacement?** We used eight 90-day increments and site geometry to forecast the next four increments. We compared forecasts within the North China Plain and Marand, Iran. The products measure different displacement components, so we report them separately.
+## Better local forecasts did not reliably reduce 360-day error
 
-**The primary hypothesis failed in both regions.** The frozen candidate F.LM improved on its own residual ridge background in all eight comparisons. It beat only 4 of 46 references on both metrics at every later origin. Repeating the median historical increment yielded lower net mean absolute error (MAE) at three of the four origins.
+**Both regions failed the primary criterion.** Repeating the median historical increment gave lower mean absolute error (MAE) for net displacement than the frozen candidate at **three of four** later forecast dates.
 
-| Later forecasts | Primary gains | Losses | Ties | All-controls criterion |
-|---|---:|---:|---:|---|
-| North China Plain · vertical estimate | 104 | 80 | 0 | Failed |
-| Marand · descending line of sight | 118 | 66 | 0 | Failed |
-| Both archives · four origins | 222 | 146 | 0 | Failed |
+In a separate comparison, switching the local correction from F.G to F.LM lowered within-block and total mean squared error at all four dates on average across seeds. Net MAE fell only twice, once by just **0.000052 mm**.
 
-Each row of evidence compares one reference with F.LM at one origin on one metric. The two metrics are MAE of the 360-day sum and mean MAE of the four increments. The 368 comparisons reuse locations, methods and dates. They cannot be counted as independent trials. [All comparisons](research/tables/contrasts.csv) · [Frozen rule](METHODS.md)
+![F.G versus F.LM at four dates. Local squared error fell each time. Net MAE fell in the North China Plain and rose in Marand.](research/figures/overview.svg)
 
-## Why the local gains can disappear
+Only the first North China Plain date had a spatial resampling interval entirely above zero for the net MAE gain. [Four dates and uncertainty](KEY_FINDINGS.md) · [Exact values](research/tables/matched.csv)
 
-![Changing the within-block source reduced within-block MSE four times. Net MAE improved only twice.](research/figures/overview.svg)
+### What did the candidate beat?
 
-F.G and F.LM share a background and the same between-block forecast on all sites with complete histories. Changing the source of the local correction reduced both the within-block and total mean squared error at all four origins, averaged over seeds. Net MAE improved twice. Only the North China 2023 spatial resampling range lay entirely above zero. For North China 2024 the improvement was just 0.000052 mm and depended on which sites could be scored. Squared and absolute losses can rank the same forecasts differently. [Matched gains by seed and origin](research/tables/matched.csv)
+F.LM improved on its own residual ridge background F in all eight checks. Only **4 of 46** controls lost to F.LM on both metrics at every later date. The full comparison gave **222 wins, 146 losses and no ties** for F.LM. These checks share sites, dates and models. [All comparisons](research/tables/contrasts.csv) · [Frozen rule](METHODS.md)
 
-In North China in 2024 the mean change at scored sites was −47.215 mm. F.LM forecast +22.353 mm. A redistribution that preserves a large mean error has little room to lower absolute error once most site errors point the same way. [Observed and forecast means](research/figures/bias.svg) · [Loss identities](research/DIAGNOSTICS.md)
+We used eight 90-day increments and site geometry to forecast four more increments. We scored their sum and the individual increments separately. The two fixed archives measure different components, a vertical estimate for the North China Plain and descending line-of-sight displacement for Marand, Iran. These retrospective results do not establish real-time skill or transfer to new areas.
 
-InSAR-STFormer stands for *InSAR Spatiotemporal Transformer*. F.LM combines two neural corrections with ridge regression. Its message slots repeat each site's own history. Group statistics and geometry still enter the calculation. A separate neighbor substitution tests the identity of nearby sites. The primary result cannot establish that real neighbor messages improve prediction.
+InSAR-STFormer stands for *InSAR Spatiotemporal Transformer*. F.LM combines ridge regression and two neural corrections. Its message slots repeat each site's own history. The main comparison cannot isolate gains from real neighbors or attention. [What the controls test](KEY_FINDINGS.md) · [Mean forecasts](research/figures/bias.svg) · [Loss identities](research/DIAGNOSTICS.md)
 
 ## Choose a starting point
 
@@ -88,7 +84,7 @@ This command obtains missing originals, checks both files, fits all methods from
 | CPU development comparison, report deviations | `uv run --frozen --extra cpu python -I -B run.py portable --download` |
 | Check a completed output inventory | `python -I -B verify.py --run runs/RUN_NAME` |
 
-On other hardware, start with the CPU synthetic mode. The CPU lock covers Windows x86-64, Linux x86-64 and macOS arm64. Windows and Linux under WSL2 were exercised locally. Previous [hosted checks](ci/README.md) exercised all three CPU platforms, including Apple Silicon. CPU portable mode has no path to the later observations. Its numerical match must be read from the comparison report and cannot certify a reference GPU run.
+On other hardware, start with the CPU synthetic mode. The CPU lock covers Windows x86-64, Linux x86-64 and macOS arm64. Windows and Linux under WSL2 were exercised locally. Previous [hosted checks](ci/README.md) exercised all three CPU platforms, including Apple Silicon. CPU portable mode does not score the four later dates. Its numerical match must be read from the comparison report and cannot certify a reference GPU run.
 
 The original archives require 554,513,636 bytes together, plus environment, cache, working memory and outputs. Allow several additional GB for the CUDA wheel and its cache. For offline use, keep these relative filenames, or pass an absolute canonical `--data` directory. No extraction is required.
 
@@ -109,7 +105,7 @@ Every run has a fresh UTC directory under `runs/` or a previously absent `--out`
 - `*-windows.json` retains seed losses, coverage, decomposition and resampling summaries. `*-decision.json` gives the conjunction. `*-comparison.json` audits the bundled reference in real modes.
 - `matched` is software agreement. A conjunction of `fail` is the scientific result. Synthetic conjunctions are exercises only. Repeated outcomes do not create new independent data.
 
-No point histories, per-site identifiers, model weights or raw arrays are distributed or saved by the training command. Keep local receipts private until reviewed. The checksum file detects accidental changes relative to its recorded contents. Verify the archive digest through a trusted channel for provenance.
+Run outputs omit point histories, per-site identifiers, trained weights and raw arrays. With `--download`, the two full source products remain in the data directory. Keep local receipts private until reviewed. The checksum file detects accidental changes relative to its recorded contents. Verify the archive digest through a trusted channel for provenance.
 
 ## Scope, AI disclosure and reuse
 
