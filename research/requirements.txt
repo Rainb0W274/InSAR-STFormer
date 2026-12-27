@@ -1,0 +1,4 @@
+# Optional report rendering, tested separately from the training environment.
+reportlab==4.4.10
+Pillow==13.0.0
+charset-normalizer==3.5.3

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 216" width="1000" height="432" role="img" aria-labelledby="title desc">
+<title id="title">When local gains vanish</title>
+<desc id="desc">Changing the within-block forecast from F.G to F.LM reduces the within-block squared error at every origin. Net MAE improves twice.</desc>
+<metadata>Rainb0W274 / InSAR-STFormer 0.19.0 / CC BY 4.0 / https://creativecommons.org/licenses/by/4.0/</metadata>
+<g font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<rect x="0.000" y="0.000" width="500.000" height="216.000" fill="#ffffff"/>
+<text x="0.00" y="14.00" fill="#142f42" font-size="11.3" font-weight="700" text-anchor="start">WHEN LOCAL GAINS VANISH</text>
+<text x="499.00" y="14.00" fill="#475e6e" font-size="8.6" font-weight="400" text-anchor="end">F.G minus F.LM    /    four later origins</text>
+<text x="0.00" y="33.00" fill="#475e6e" font-size="8.6" font-weight="400" text-anchor="start">Both methods keep the same regional mean and between-block forecast on all histories.</text>
+<text x="1.00" y="60.00" fill="#142f42" font-size="9.1" font-weight="700" text-anchor="start">Origin</text>
+<text x="97.00" y="60.00" fill="#142f42" font-size="9.1" font-weight="700" text-anchor="start">Within-block MSE gain, mm²</text>
+<text x="302.00" y="60.00" fill="#142f42" font-size="9.1" font-weight="700" text-anchor="start">Net MAE gain, mm</text>
+<rect x="0.000" y="68.000" width="500.000" height="25.500" fill="#f4f7f8"/>
+<text x="4.00" y="84.00" fill="#142f42" font-size="8.7" font-weight="700" text-anchor="start">NCP 2023</text>
+<rect x="98.000" y="75.000" width="111.560" height="11.000" fill="#00695d"/>
+<text x="268.00" y="84.00" fill="#00695d" font-size="8.7" font-weight="700" text-anchor="end">+11.384</text>
+<rect x="324.500" y="70.000" width="0.700" height="21.000" fill="#738897"/>
+<rect x="325.000" y="75.000" width="85.067" height="11.000" fill="#00695d"/>
+<text x="495.00" y="84.00" fill="#00695d" font-size="8.7" font-weight="700" text-anchor="end">+0.200158</text>
+<rect x="0.000" y="95.000" width="500.000" height="25.500" fill="#eaf0f3"/>
+<text x="4.00" y="111.00" fill="#142f42" font-size="8.7" font-weight="700" text-anchor="start">NCP 2024</text>
+<rect x="98.000" y="102.000" width="78.712" height="11.000" fill="#00695d"/>
+<text x="268.00" y="111.00" fill="#00695d" font-size="8.7" font-weight="700" text-anchor="end">+8.032</text>
+<rect x="324.500" y="97.000" width="0.700" height="21.000" fill="#738897"/>
+<rect x="325.000" y="102.000" width="0.022" height="11.000" fill="#00695d"/>
+<text x="495.00" y="111.00" fill="#00695d" font-size="8.7" font-weight="700" text-anchor="end">+0.000052</text>
+<rect x="0.000" y="122.000" width="500.000" height="25.500" fill="#f4f7f8"/>
+<text x="4.00" y="138.00" fill="#142f42" font-size="8.7" font-weight="700" text-anchor="start">Marand 2022</text>
+<rect x="98.000" y="129.000" width="6.542" height="11.000" fill="#00695d"/>
+<text x="268.00" y="138.00" fill="#00695d" font-size="8.7" font-weight="700" text-anchor="end">+0.668</text>
+<rect x="324.500" y="124.000" width="0.700" height="21.000" fill="#738897"/>
+<rect x="324.606" y="129.000" width="0.394" height="11.000" fill="#aa3921"/>
+<text x="495.00" y="138.00" fill="#aa3921" font-size="8.7" font-weight="700" text-anchor="end">-0.000926</text>
+<rect x="0.000" y="149.000" width="500.000" height="25.500" fill="#eaf0f3"/>
+<text x="4.00" y="165.00" fill="#142f42" font-size="8.7" font-weight="700" text-anchor="start">Marand 2023</text>
+<rect x="98.000" y="156.000" width="27.959" height="11.000" fill="#00695d"/>
+<text x="268.00" y="165.00" fill="#00695d" font-size="8.7" font-weight="700" text-anchor="end">+2.853</text>
+<rect x="324.500" y="151.000" width="0.700" height="21.000" fill="#738897"/>
+<rect x="296.811" y="156.000" width="28.189" height="11.000" fill="#aa3921"/>
+<text x="495.00" y="165.00" fill="#aa3921" font-size="8.7" font-weight="700" text-anchor="end">-0.066326</text>
+<text x="1.00" y="192.00" fill="#475e6e" font-size="8.3" font-weight="400" text-anchor="start">Positive gains favor F.LM. Bars use separate linear scales. The tiny NCP 2024 net gain</text>
+<text x="1.00" y="205.00" fill="#475e6e" font-size="8.3" font-weight="400" text-anchor="start">is below visual resolution. Extra digits describe arithmetic. Instrument precision may be much lower.</text>
+</g></svg>

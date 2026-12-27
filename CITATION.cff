@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+type: software
+title: "InSAR-STFormer — Reproducing 360-day InSAR displacement forecasts"
+version: "0.19.0"
+message: "Cite this version of the software, the accompanying report and the two original data products. Include your mode and hardware."
+authors:
+  - family-names: "Rainb0W274"
+license: MIT
+abstract: "Reproducible fixed-archive forecasts in the North China Plain and Marand. This software separates regional, between-block and within-block effects, compares a frozen candidate with 46 controls, and preserves unsuccessful results. The accompanying original report and figures use CC BY 4.0."
+keywords:
+  - InSAR
+  - land subsidence
+  - spatiotemporal forecasting
+  - reproducibility
+  - negative results

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 197" width="1000" height="394" role="img" aria-labelledby="title desc">
+<title id="title">Four ways of preserving the regional mean</title>
+<desc id="desc">Development net MAEs at each origin, grouped by block correction.</desc>
+<metadata>Rainb0W274 / InSAR-STFormer 0.19.0 / CC BY 4.0 / https://creativecommons.org/licenses/by/4.0/</metadata>
+<g font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<rect x="0.000" y="0.000" width="500.000" height="197.000" fill="#ffffff"/>
+<text x="1.00" y="12.00" fill="#142f42" font-size="9" font-weight="700" text-anchor="start">DEVELOPMENT   /   NET MAE IN MM</text>
+<text x="499.00" y="12.00" fill="#475e6e" font-size="8" font-weight="400" text-anchor="end">Lower is better</text>
+<text x="191.00" y="34.00" fill="#142f42" font-size="9.2" font-weight="700" text-anchor="middle">Block-centered training</text>
+<text x="397.00" y="34.00" fill="#142f42" font-size="9.2" font-weight="700" text-anchor="middle">Region-centered training</text>
+<text x="2.00" y="73.00" fill="#142f42" font-size="9" font-weight="700" text-anchor="start">Retain</text>
+<text x="2.00" y="86.00" fill="#142f42" font-size="9" font-weight="700" text-anchor="start">block means</text>
+<rect x="90.000" y="42.000" width="202.000" height="72.000" fill="#f4f7f8"/>
+<text x="99.00" y="58.00" fill="#142f42" font-size="10.5" font-weight="700" text-anchor="start">F.L</text>
+<text x="99.00" y="78.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">NCP 2021</text>
+<text x="183.00" y="78.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">11.356</text>
+<text x="99.00" y="100.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">NCP 2022</text>
+<text x="183.00" y="100.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">10.047</text>
+<text x="199.00" y="78.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">Marand 2020</text>
+<text x="283.00" y="78.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">4.738</text>
+<text x="199.00" y="100.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">Marand 2021</text>
+<text x="283.00" y="100.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">4.895</text>
+<rect x="296.000" y="42.000" width="202.000" height="72.000" fill="#f4f7f8"/>
+<text x="305.00" y="58.00" fill="#142f42" font-size="10.5" font-weight="700" text-anchor="start">F.LC</text>
+<text x="305.00" y="78.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">NCP 2021</text>
+<text x="389.00" y="78.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">11.530</text>
+<text x="305.00" y="100.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">NCP 2022</text>
+<text x="389.00" y="100.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">10.340</text>
+<text x="405.00" y="78.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">Marand 2020</text>
+<text x="489.00" y="78.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">4.973</text>
+<text x="405.00" y="100.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">Marand 2021</text>
+<text x="489.00" y="100.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">5.110</text>
+<text x="2.00" y="149.00" fill="#142f42" font-size="9" font-weight="700" text-anchor="start">Correct</text>
+<text x="2.00" y="162.00" fill="#142f42" font-size="9" font-weight="700" text-anchor="start">block means</text>
+<rect x="90.000" y="118.000" width="202.000" height="72.000" fill="#d4efe7"/>
+<text x="99.00" y="134.00" fill="#00695d" font-size="10.5" font-weight="700" text-anchor="start">F.LM</text>
+<text x="283.00" y="134.00" fill="#00695d" font-size="7.7" font-weight="700" text-anchor="end">FROZEN CANDIDATE</text>
+<text x="99.00" y="154.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">NCP 2021</text>
+<text x="183.00" y="154.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">10.274</text>
+<text x="99.00" y="176.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">NCP 2022</text>
+<text x="183.00" y="176.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">8.821</text>
+<text x="199.00" y="154.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">Marand 2020</text>
+<text x="283.00" y="154.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">5.233</text>
+<text x="199.00" y="176.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">Marand 2021</text>
+<text x="283.00" y="176.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">4.232</text>
+<rect x="296.000" y="118.000" width="202.000" height="72.000" fill="#f4f7f8"/>
+<text x="305.00" y="134.00" fill="#142f42" font-size="10.5" font-weight="700" text-anchor="start">F.G</text>
+<text x="305.00" y="154.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">NCP 2021</text>
+<text x="389.00" y="154.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">10.483</text>
+<text x="305.00" y="176.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">NCP 2022</text>
+<text x="389.00" y="176.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">9.160</text>
+<text x="405.00" y="154.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">Marand 2020</text>
+<text x="489.00" y="154.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">5.421</text>
+<text x="405.00" y="176.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">Marand 2021</text>
+<text x="489.00" y="176.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">4.477</text>
+</g></svg>

@@ -1,0 +1,49 @@
+name: InSAR-STFormer CPU reproducibility
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cpu-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: CPU on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    steps:
+      - name: Read project files without saving credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.30"
+          require-checksums: true
+          enable-cache: false
+      - name: Install the reference Python
+        run: uv python install 3.11.15
+      - name: Recalculate the bundled study tables using only the standard library
+        run: uv run --managed-python --offline --no-project --python 3.11.15 python -I -B -S -X utf8 ci/check.py
+      - name: Install the locked CPU wheels
+        run: uv sync --managed-python --python 3.11.15 --locked --no-install-project --no-build --extra cpu
+      - name: Verify synthetic inputs, controls and scoring
+        run: uv run --offline --no-sync python -I -B -X utf8 test.py
+      - name: Train and score the full artificial experiment
+        if: runner.os == 'Linux'
+        run: uv run --offline --no-sync python -I -B -X utf8 run.py synthetic --out runs/ci
+      - name: Check the artificial run inventory and event order
+        if: runner.os == 'Linux'
+        run: uv run --offline --no-sync python -I -B -S -X utf8 ci/check.py --run runs/ci

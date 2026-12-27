@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 275" width="1000" height="550" role="img" aria-labelledby="title desc">
+<title id="title">Secondary differences</title>
+<desc id="desc">Gain in mm is the reference error minus the candidate error. Positive favors the candidate. Exact decimal values are available in the comparison table.</desc>
+<metadata>Rainb0W274 / InSAR-STFormer 0.19.0 / CC BY 4.0 / https://creativecommons.org/licenses/by/4.0/</metadata>
+<g font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<rect x="0.000" y="0.000" width="500.000" height="275.000" fill="#ffffff"/>
+<text x="1.00" y="10.00" fill="#142f42" font-size="8.5" font-weight="700" text-anchor="start">SECONDARY PAIRS</text>
+<text x="499.00" y="10.00" fill="#475e6e" font-size="8" font-weight="400" text-anchor="end">Gain in mm   |   positive favors the first method</text>
+<rect x="0.000" y="18.000" width="500.000" height="35.000" fill="#142f42"/>
+<text x="5.00" y="42.00" fill="#ffffff" font-size="8" font-weight="700" text-anchor="start">First  /  Reference</text>
+<text x="157.00" y="31.50" fill="#ffffff" font-size="8.4" font-weight="700" text-anchor="middle">NCP 2023</text>
+<text x="132.50" y="45.00" fill="#e6f5f1" font-size="7.5" font-weight="400" text-anchor="middle">Net</text>
+<text x="181.50" y="45.00" fill="#e6f5f1" font-size="7.5" font-weight="400" text-anchor="middle">Step</text>
+<text x="255.00" y="31.50" fill="#ffffff" font-size="8.4" font-weight="700" text-anchor="middle">NCP 2024</text>
+<text x="230.50" y="45.00" fill="#e6f5f1" font-size="7.5" font-weight="400" text-anchor="middle">Net</text>
+<text x="279.50" y="45.00" fill="#e6f5f1" font-size="7.5" font-weight="400" text-anchor="middle">Step</text>
+<text x="353.00" y="31.50" fill="#ffffff" font-size="8.4" font-weight="700" text-anchor="middle">Marand 2022</text>
+<text x="328.50" y="45.00" fill="#e6f5f1" font-size="7.5" font-weight="400" text-anchor="middle">Net</text>
+<text x="377.50" y="45.00" fill="#e6f5f1" font-size="7.5" font-weight="400" text-anchor="middle">Step</text>
+<text x="451.00" y="31.50" fill="#ffffff" font-size="8.4" font-weight="700" text-anchor="middle">Marand 2023</text>
+<text x="426.50" y="45.00" fill="#e6f5f1" font-size="7.5" font-weight="400" text-anchor="middle">Net</text>
+<text x="475.50" y="45.00" fill="#e6f5f1" font-size="7.5" font-weight="400" text-anchor="middle">Step</text>
+<rect x="0.000" y="55.000" width="107.000" height="14.100" fill="#f4f7f8"/>
+<text x="4.00" y="65.37" fill="#142f42" font-size="7.7" font-weight="400" text-anchor="start">F.LM / F.L</text>
+<rect x="108.000" y="55.000" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="132.00" y="65.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.596</text>
+<rect x="157.000" y="55.000" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="181.00" y="65.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.149</text>
+<rect x="206.000" y="55.000" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="230.00" y="65.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.00069</text>
+<rect x="255.000" y="55.000" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="279.00" y="65.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.017</text>
+<rect x="304.000" y="55.000" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="328.00" y="65.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.011</text>
+<rect x="353.000" y="55.000" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="377.00" y="65.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.127</text>
+<rect x="402.000" y="55.000" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="426.00" y="65.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+3.027</text>
+<rect x="451.000" y="55.000" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="475.00" y="65.37" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.028</text>
+<rect x="0.000" y="69.600" width="107.000" height="14.100" fill="#edf1f4"/>
+<text x="4.00" y="79.97" fill="#142f42" font-size="7.7" font-weight="400" text-anchor="start">F.LM / F.G</text>
+<rect x="108.000" y="69.600" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="132.00" y="79.97" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.200</text>
+<rect x="157.000" y="69.600" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="181.00" y="79.97" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.084</text>
+<rect x="206.000" y="69.600" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="230.00" y="79.97" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.00005</text>
+<rect x="255.000" y="69.600" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="279.00" y="79.97" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.008</text>
+<rect x="304.000" y="69.600" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="328.00" y="79.97" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.00093</text>
+<rect x="353.000" y="69.600" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="377.00" y="79.97" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.020</text>
+<rect x="402.000" y="69.600" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="426.00" y="79.97" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.066</text>
+<rect x="451.000" y="69.600" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="475.00" y="79.97" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.045</text>
+<rect x="0.000" y="84.200" width="107.000" height="14.100" fill="#f4f7f8"/>
+<text x="4.00" y="94.57" fill="#142f42" font-size="7.7" font-weight="400" text-anchor="start">F.LC / F.L</text>
+<rect x="108.000" y="84.200" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="132.00" y="94.57" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.210</text>
+<rect x="157.000" y="84.200" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="181.00" y="94.57" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.082</text>
+<rect x="206.000" y="84.200" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="230.00" y="94.57" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.00005</text>
+<rect x="255.000" y="84.200" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="279.00" y="94.57" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.010</text>
+<rect x="304.000" y="84.200" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="328.00" y="94.57" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.002</text>
+<rect x="353.000" y="84.200" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="377.00" y="94.57" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.024</text>
+<rect x="402.000" y="84.200" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="426.00" y="94.57" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.028</text>
+<rect x="451.000" y="84.200" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="475.00" y="94.57" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.048</text>
+<rect x="0.000" y="98.800" width="107.000" height="14.100" fill="#edf1f4"/>
+<text x="4.00" y="109.17" fill="#142f42" font-size="7.7" font-weight="400" text-anchor="start">F.G / F.LC</text>
+<rect x="108.000" y="98.800" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="132.00" y="109.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.606</text>
+<rect x="157.000" y="98.800" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="181.00" y="109.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.146</text>
+<rect x="206.000" y="98.800" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="230.00" y="109.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.00069</text>
+<rect x="255.000" y="98.800" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="279.00" y="109.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.019</text>
+<rect x="304.000" y="98.800" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="328.00" y="109.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.013</text>
+<rect x="353.000" y="98.800" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="377.00" y="109.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.124</text>
+<rect x="402.000" y="98.800" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="426.00" y="109.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+3.065</text>
+<rect x="451.000" y="98.800" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="475.00" y="109.17" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.024</text>
+<rect x="0.000" y="113.400" width="107.000" height="14.100" fill="#f4f7f8"/>
+<text x="4.00" y="123.77" fill="#142f42" font-size="7.7" font-weight="400" text-anchor="start">F.G / F.L</text>
+<rect x="108.000" y="113.400" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="132.00" y="123.77" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.396</text>
+<rect x="157.000" y="113.400" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="181.00" y="123.77" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.065</text>
+<rect x="206.000" y="113.400" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="230.00" y="123.77" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.00063</text>
+<rect x="255.000" y="113.400" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="279.00" y="123.77" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.009</text>
+<rect x="304.000" y="113.400" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="328.00" y="123.77" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.012</text>
+<rect x="353.000" y="113.400" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="377.00" y="123.77" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.148</text>
+<rect x="402.000" y="113.400" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="426.00" y="123.77" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+3.093</text>
+<rect x="451.000" y="113.400" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="475.00" y="123.77" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.072</text>
+<rect x="0.000" y="128.000" width="107.000" height="14.100" fill="#edf1f4"/>
+<text x="4.00" y="138.37" fill="#142f42" font-size="7.7" font-weight="400" text-anchor="start">F.LM / F.S</text>
+<rect x="108.000" y="128.000" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="132.00" y="138.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.593</text>
+<rect x="157.000" y="128.000" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="181.00" y="138.37" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.045</text>
+<rect x="206.000" y="128.000" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="230.00" y="138.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.00038</text>
+<rect x="255.000" y="128.000" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="279.00" y="138.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.036</text>
+<rect x="304.000" y="128.000" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="328.00" y="138.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.004</text>
+<rect x="353.000" y="128.000" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="377.00" y="138.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.062</text>
+<rect x="402.000" y="128.000" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="426.00" y="138.37" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.681</text>
+<rect x="451.000" y="128.000" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="475.00" y="138.37" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.039</text>
+<rect x="0.000" y="142.600" width="107.000" height="14.100" fill="#f4f7f8"/>
+<text x="4.00" y="152.97" fill="#142f42" font-size="7.7" font-weight="400" text-anchor="start">D.G / D.L</text>
+<rect x="108.000" y="142.600" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="132.00" y="152.97" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.125</text>
+<rect x="157.000" y="142.600" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="181.00" y="152.97" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.069</text>
+<rect x="206.000" y="142.600" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="230.00" y="152.97" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.00069</text>
+<rect x="255.000" y="142.600" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="279.00" y="152.97" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.007</text>
+<rect x="304.000" y="142.600" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="328.00" y="152.97" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.056</text>
+<rect x="353.000" y="142.600" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="377.00" y="152.97" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.087</text>
+<rect x="402.000" y="142.600" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="426.00" y="152.97" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.130</text>
+<rect x="451.000" y="142.600" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="475.00" y="152.97" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.067</text>
+<rect x="0.000" y="157.200" width="107.000" height="14.100" fill="#edf1f4"/>
+<text x="4.00" y="167.57" fill="#142f42" font-size="7.7" font-weight="400" text-anchor="start">D.LM / D.L</text>
+<rect x="108.000" y="157.200" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="132.00" y="167.57" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.038</text>
+<rect x="157.000" y="157.200" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="181.00" y="167.57" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.013</text>
+<rect x="206.000" y="157.200" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="230.00" y="167.57" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.00049</text>
+<rect x="255.000" y="157.200" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="279.00" y="167.57" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.011</text>
+<rect x="304.000" y="157.200" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="328.00" y="167.57" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.021</text>
+<rect x="353.000" y="157.200" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="377.00" y="167.57" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.076</text>
+<rect x="402.000" y="157.200" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="426.00" y="167.57" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.229</text>
+<rect x="451.000" y="157.200" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="475.00" y="167.57" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.019</text>
+<rect x="0.000" y="171.800" width="107.000" height="14.100" fill="#f4f7f8"/>
+<text x="4.00" y="182.17" fill="#142f42" font-size="7.7" font-weight="400" text-anchor="start">D.LM / D.G</text>
+<rect x="108.000" y="171.800" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="132.00" y="182.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.163</text>
+<rect x="157.000" y="171.800" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="181.00" y="182.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.082</text>
+<rect x="206.000" y="171.800" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="230.00" y="182.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.001</text>
+<rect x="255.000" y="171.800" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="279.00" y="182.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.019</text>
+<rect x="304.000" y="171.800" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="328.00" y="182.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.035</text>
+<rect x="353.000" y="171.800" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="377.00" y="182.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.012</text>
+<rect x="402.000" y="171.800" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="426.00" y="182.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.099</text>
+<rect x="451.000" y="171.800" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="475.00" y="182.17" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.048</text>
+<rect x="0.000" y="186.400" width="107.000" height="14.100" fill="#edf1f4"/>
+<text x="4.00" y="196.77" fill="#142f42" font-size="7.7" font-weight="400" text-anchor="start">D.LC / D.L</text>
+<rect x="108.000" y="186.400" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="132.00" y="196.77" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.166</text>
+<rect x="157.000" y="186.400" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="181.00" y="196.77" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.082</text>
+<rect x="206.000" y="186.400" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="230.00" y="196.77" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.002</text>
+<rect x="255.000" y="186.400" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="279.00" y="196.77" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.019</text>
+<rect x="304.000" y="186.400" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="328.00" y="196.77" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.033</text>
+<rect x="353.000" y="186.400" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="377.00" y="196.77" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.009</text>
+<rect x="402.000" y="186.400" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="426.00" y="196.77" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.114</text>
+<rect x="451.000" y="186.400" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="475.00" y="196.77" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.051</text>
+<rect x="0.000" y="201.000" width="107.000" height="14.100" fill="#f4f7f8"/>
+<text x="4.00" y="211.37" fill="#142f42" font-size="7.7" font-weight="400" text-anchor="start">D.G / D.LC</text>
+<rect x="108.000" y="201.000" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="132.00" y="211.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.041</text>
+<rect x="157.000" y="201.000" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="181.00" y="211.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.013</text>
+<rect x="206.000" y="201.000" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="230.00" y="211.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.00088</text>
+<rect x="255.000" y="201.000" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="279.00" y="211.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.012</text>
+<rect x="304.000" y="201.000" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="328.00" y="211.37" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.023</text>
+<rect x="353.000" y="201.000" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="377.00" y="211.37" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.078</text>
+<rect x="402.000" y="201.000" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="426.00" y="211.37" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.245</text>
+<rect x="451.000" y="201.000" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="475.00" y="211.37" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.016</text>
+<rect x="0.000" y="215.600" width="107.000" height="14.100" fill="#edf1f4"/>
+<text x="4.00" y="225.97" fill="#142f42" font-size="7.7" font-weight="400" text-anchor="start">real.g25.L / F.L</text>
+<rect x="108.000" y="215.600" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="132.00" y="225.97" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.009</text>
+<rect x="157.000" y="215.600" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="181.00" y="225.97" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.002</text>
+<rect x="206.000" y="215.600" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="230.00" y="225.97" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.00006</text>
+<rect x="255.000" y="215.600" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="279.00" y="225.97" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.00011</text>
+<rect x="304.000" y="215.600" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="328.00" y="225.97" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.00038</text>
+<rect x="353.000" y="215.600" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="377.00" y="225.97" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.004</text>
+<rect x="402.000" y="215.600" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="426.00" y="225.97" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.008</text>
+<rect x="451.000" y="215.600" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="475.00" y="225.97" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.002</text>
+<rect x="0.000" y="230.200" width="107.000" height="14.100" fill="#f4f7f8"/>
+<text x="4.00" y="240.57" fill="#142f42" font-size="7.7" font-weight="400" text-anchor="start">F.LM / F.RM</text>
+<rect x="108.000" y="230.200" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="132.00" y="240.57" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.064</text>
+<rect x="157.000" y="230.200" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="181.00" y="240.57" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.019</text>
+<rect x="206.000" y="230.200" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="230.00" y="240.57" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.00006</text>
+<rect x="255.000" y="230.200" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="279.00" y="240.57" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.003</text>
+<rect x="304.000" y="230.200" width="48.550" height="14.100" fill="#f9e0d5"/>
+<text x="328.00" y="240.57" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.002</text>
+<rect x="353.000" y="230.200" width="47.400" height="14.100" fill="#f9e0d5"/>
+<text x="377.00" y="240.57" fill="#aa3921" font-size="7.7" font-weight="400" text-anchor="middle">-0.009</text>
+<rect x="402.000" y="230.200" width="48.550" height="14.100" fill="#d4efe7"/>
+<text x="426.00" y="240.57" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.049</text>
+<rect x="451.000" y="230.200" width="47.400" height="14.100" fill="#d4efe7"/>
+<text x="475.00" y="240.57" fill="#00695d" font-size="7.7" font-weight="400" text-anchor="middle">+0.025</text>
+<text x="4.00" y="255.80" fill="#142f42" font-size="8" font-weight="700" text-anchor="start">Wins</text>
+<text x="132.50" y="255.80" fill="#142f42" font-size="8" font-weight="700" text-anchor="middle">10</text>
+<text x="181.50" y="255.80" fill="#142f42" font-size="8" font-weight="700" text-anchor="middle">8</text>
+<text x="230.50" y="255.80" fill="#142f42" font-size="8" font-weight="700" text-anchor="middle">8</text>
+<text x="279.50" y="255.80" fill="#142f42" font-size="8" font-weight="700" text-anchor="middle">8</text>
+<text x="328.50" y="255.80" fill="#142f42" font-size="8" font-weight="700" text-anchor="middle">5</text>
+<text x="377.50" y="255.80" fill="#142f42" font-size="8" font-weight="700" text-anchor="middle">7</text>
+<text x="426.50" y="255.80" fill="#142f42" font-size="8" font-weight="700" text-anchor="middle">10</text>
+<text x="475.50" y="255.80" fill="#142f42" font-size="8" font-weight="700" text-anchor="middle">4</text>
+<text x="4.00" y="269.80" fill="#475e6e" font-size="7.6" font-weight="400" text-anchor="start">Magnitudes below 0.001 mm use five decimal places. Decisions use unrounded gains.</text>
+</g></svg>

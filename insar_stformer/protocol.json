@@ -1,0 +1,333 @@
+{
+  "id": "InSAR-STFormer-413-H4-v1",
+  "date": "2026-12-27",
+  "status": "local_design_only",
+  "test_enabled": false,
+  "raw_access": false,
+  "spatial_holdout": false,
+  "exogenous": false,
+  "release": false,
+  "prior_development_visible": true,
+  "native_lock_sha256": "a1651298ac00379ec2d5a461d69e5f58f739948f07147fbd993cc268585aa962",
+  "datasets": {
+    "ncp": {
+      "component": "vertical_estimate_mm",
+      "version": "b4e314046c0ef9a27a351aea8e3ee8dece4a47c2eabbadeb560a6210dc520dbb",
+      "core": [
+        516,
+        655,
+        389,
+        528
+      ],
+      "reserved": [
+        516,
+        655,
+        557,
+        627
+      ],
+      "calendar": [
+        [
+          "train",
+          "2017-09-30",
+          "2018-09-25",
+          "2018-09-30"
+        ],
+        [
+          "train",
+          "2018-09-30",
+          "2019-09-25",
+          "2019-09-30"
+        ],
+        [
+          "train",
+          "2019-09-30",
+          "2020-09-24",
+          "2020-09-30"
+        ],
+        [
+          "train",
+          "2020-09-30",
+          "2021-09-25",
+          "2021-09-30"
+        ],
+        [
+          "validation",
+          "2021-09-30",
+          "2022-09-25",
+          "2022-09-30"
+        ],
+        [
+          "validation",
+          "2022-09-30",
+          "2023-09-25",
+          "2023-09-30"
+        ],
+        [
+          "test",
+          "2023-09-30",
+          "2024-09-24",
+          "2024-09-30"
+        ],
+        [
+          "test",
+          "2024-09-30",
+          "2025-09-25",
+          "2025-09-30"
+        ]
+      ]
+    },
+    "marand": {
+      "component": "LOS_shortening_positive_mm",
+      "version": "1e26ae32763a9c2659f90d266b938be40746a18b5690831c146e9aa038ccc608",
+      "core": [
+        28,
+        128,
+        136,
+        236
+      ],
+      "reserved": [
+        28,
+        128,
+        261,
+        316
+      ],
+      "calendar": [
+        [
+          "train",
+          "2018-02-28",
+          "2019-02-23",
+          "2019-02-23"
+        ],
+        [
+          "train",
+          "2019-02-23",
+          "2020-02-18",
+          "2020-03-01"
+        ],
+        [
+          "validation",
+          "2020-03-01",
+          "2021-02-24",
+          "2021-02-24"
+        ],
+        [
+          "validation",
+          "2021-02-24",
+          "2022-02-19",
+          "2022-02-19"
+        ],
+        [
+          "test",
+          "2022-02-19",
+          "2023-02-14",
+          "2023-02-14"
+        ],
+        [
+          "test",
+          "2023-02-14",
+          "2024-02-09",
+          "2024-02-09"
+        ]
+      ]
+    }
+  },
+  "calendar_columns": [
+    "role",
+    "origin",
+    "nominal_end",
+    "last_observation"
+  ],
+  "history": {
+    "days": 720,
+    "step_days": 90,
+    "horizons": 4,
+    "delay_days": 0,
+    "max_gap_days": 90,
+    "complete": true,
+    "block_pixels": 25,
+    "frozen_prefix": true,
+    "refit_validation": false,
+    "online_updates": false
+  },
+  "schedule": [
+    "preflight",
+    "seal_models",
+    "seal_ncp_1",
+    "seal_marand_1",
+    "seal_ncp_2",
+    "seal_marand_2",
+    "seal_all",
+    "score_once",
+    "audit",
+    "report_all"
+  ],
+  "training": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "updates": 96,
+    "tree_seed": 43,
+    "threads": 2,
+    "device": "RTX 4080",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1,
+    "dropout": 0.1,
+    "ridge": 0.1,
+    "neighbor_variant": "km4_139",
+    "branches": [
+      "selfkm.all.1111",
+      "selfkm.g25.1111",
+      "real.g25.1111",
+      "self_zero.g25"
+    ],
+    "hardware_change": "stop_and_version_before_access"
+  },
+  "primary": {
+    "candidate": "F.LM",
+    "controls_43": [
+      "zero",
+      "last",
+      "season",
+      "season2",
+      "median",
+      "ridge",
+      "hgb",
+      "local",
+      "r_self",
+      "r_near",
+      "r_shuffle139",
+      "r_shuffle274",
+      "r_far",
+      "r_wide",
+      "r_smooth",
+      "r_clean",
+      "r_smooth139",
+      "r_clean139",
+      "r_smooth274",
+      "r_clean274",
+      "res_self",
+      "res_near",
+      "res_shuffle139",
+      "res_shuffle274",
+      "gt_off",
+      "gt_self",
+      "gt_near",
+      "gt_shuffle139",
+      "gt_shuffle274",
+      "gt_far",
+      "gt_coords_off",
+      "gt_coords_near"
+    ],
+    "controls_other": [
+      "add_block",
+      "F.L",
+      "F.G",
+      "F.LC",
+      "F.R",
+      "F.RM",
+      "F.Z",
+      "P00",
+      "P10",
+      "P01",
+      "P11",
+      "shrink46",
+      "real.g25.L",
+      "F.S"
+    ],
+    "metrics": [
+      "net",
+      "step"
+    ],
+    "eps_mm": 1e-10,
+    "rule": "all_controls_both_metrics_both_origins_per_source_and_both_sources",
+    "no_substitution": true
+  },
+  "secondary": {
+    "extra": [
+      "D.L",
+      "D.LM",
+      "D.LC",
+      "D.G"
+    ],
+    "comparisons": [
+      [
+        "F.LM",
+        "F.L"
+      ],
+      [
+        "F.LM",
+        "F.G"
+      ],
+      [
+        "F.LC",
+        "F.L"
+      ],
+      [
+        "F.G",
+        "F.LC"
+      ],
+      [
+        "F.G",
+        "F.L"
+      ],
+      [
+        "F.LM",
+        "F.S"
+      ],
+      [
+        "D.G",
+        "D.L"
+      ],
+      [
+        "D.LM",
+        "D.L"
+      ],
+      [
+        "D.LM",
+        "D.G"
+      ],
+      [
+        "D.LC",
+        "D.L"
+      ],
+      [
+        "D.G",
+        "D.LC"
+      ],
+      [
+        "real.g25.L",
+        "F.L"
+      ],
+      [
+        "F.LM",
+        "F.RM"
+      ]
+    ],
+    "can_rescue_primary": false
+  },
+  "coverage": {
+    "n": 500,
+    "blocks": 4,
+    "per_block": 25,
+    "small_block_guard": 9
+  },
+  "sensitivity": {
+    "draws": 2000,
+    "seed": 4300,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "mm": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "percent": 0.1,
+    "interpretation": "descriptive_only"
+  },
+  "exposure": "failed_or_seen_never_blind_again"
+}

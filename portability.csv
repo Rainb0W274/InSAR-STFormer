@@ -1,0 +1,19 @@
+scope,left,right,stage,field,n,changed,max_abs_mm,location,direction_changes,matching_input_arrays,matching_matrix_groups,training_loss_max_abs
+synthetic_only,Windows-cpu,Linux-cpu,validation,mae_mm,408,322,7.332538007887024e-07,marand/2021-02-24/gt_coords_near/net,,140,0,1.9073486328125e-06
+synthetic_only,Windows-cpu,Linux-cpu,validation,primary_mm,368,368,6.94063695405589e-07,marand/2021-02-24/gt_coords_near/net,0,140,0,1.9073486328125e-06
+synthetic_only,Windows-cpu,Linux-cpu,validation,secondary_mm,104,104,5.217233489673845e-08,marand/2021-02-24/F.LM vs F.L/net,0,140,0,1.9073486328125e-06
+synthetic_only,Windows-cpu,Linux-cpu,test,mae_mm,408,310,1.092179520156833e-06,marand/2023-02-14/gt_coords_near/net,,140,0,1.9073486328125e-06
+synthetic_only,Windows-cpu,Linux-cpu,test,primary_mm,368,368,1.0423906431356045e-06,marand/2023-02-14/gt_coords_near/net,0,140,0,1.9073486328125e-06
+synthetic_only,Windows-cpu,Linux-cpu,test,secondary_mm,104,104,7.447067584820388e-08,marand/2022-02-19/D.G vs D.L/net,0,140,0,1.9073486328125e-06
+synthetic_only,Windows-cpu,Windows-cuda,validation,mae_mm,408,192,0.05259884205884369,marand/2020-03-01/gt_shuffle274/net,,140,0,0.12494492530822754
+synthetic_only,Windows-cpu,Windows-cuda,validation,primary_mm,368,368,0.05429478323001824,marand/2020-03-01/gt_shuffle274/net,0,140,0,0.12494492530822754
+synthetic_only,Windows-cpu,Windows-cuda,validation,secondary_mm,104,104,0.010748303067344978,marand/2020-03-01/F.G vs F.L/net,0,140,0,0.12494492530822754
+synthetic_only,Windows-cpu,Windows-cuda,test,mae_mm,408,192,0.08882987488951599,marand/2022-02-19/gt_shuffle274/net,,140,0,0.12494492530822754
+synthetic_only,Windows-cpu,Windows-cuda,test,primary_mm,368,368,0.0978707869690929,marand/2022-02-19/gt_shuffle274/net,0,140,0,0.12494492530822754
+synthetic_only,Windows-cpu,Windows-cuda,test,secondary_mm,104,104,0.016580510304194718,marand/2023-02-14/F.G vs F.L/net,0,140,0,0.12494492530822754
+synthetic_only,Linux-cpu,Windows-cuda,validation,mae_mm,408,322,0.05259889265587825,marand/2020-03-01/gt_shuffle274/net,,140,0,0.12494492530822754
+synthetic_only,Linux-cpu,Windows-cuda,validation,primary_mm,368,368,0.054294815041593836,marand/2020-03-01/gt_shuffle274/net,0,140,0,0.12494492530822754
+synthetic_only,Linux-cpu,Windows-cuda,validation,secondary_mm,104,104,0.010748316209141962,marand/2020-03-01/F.G vs F.L/net,0,140,0,0.12494492530822754
+synthetic_only,Linux-cpu,Windows-cuda,test,mae_mm,408,310,0.08882989462916058,marand/2022-02-19/gt_shuffle274/net,,140,0,0.12494492530822754
+synthetic_only,Linux-cpu,Windows-cuda,test,primary_mm,368,368,0.09787077599112948,marand/2022-02-19/gt_shuffle274/net,0,140,0,0.12494492530822754
+synthetic_only,Linux-cpu,Windows-cuda,test,secondary_mm,104,104,0.01658057527201784,marand/2023-02-14/F.G vs F.L/net,0,140,0,0.12494492530822754
