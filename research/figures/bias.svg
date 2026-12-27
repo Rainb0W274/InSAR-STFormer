@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 207" width="1000" height="414" role="img" aria-labelledby="title desc">
+<title id="title">Observed and forecast change at the same sites</title>
+<desc id="desc">Mean net displacement at scored sites. NCP 2023 product -6.826 mm, forecast -20.761 mm. NCP 2024 product -47.215 mm, forecast +22.353 mm. Marand 2022 product -4.366 mm, forecast +10.932 mm. Marand 2023 product +20.006 mm, forecast +27.041 mm.</desc>
+<metadata>Rainb0W274 / InSAR-STFormer 1.0.0 / CC BY 4.0 / https://creativecommons.org/licenses/by/4.0/</metadata>
+<g font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<rect x="0.000" y="0.000" width="500.000" height="207.000" fill="#ffffff"/>
+<text x="0.00" y="11.00" fill="#142f42" font-size="9.3" font-weight="700" text-anchor="start">MEAN 360-DAY CHANGE   /   mm</text>
+<rect x="296.000" y="4.000" width="7.000" height="7.000" fill="#142f42"/>
+<text x="307.00" y="11.00" fill="#142f42" font-size="8.2" font-weight="700" text-anchor="start">Product</text>
+<rect x="383.000" y="4.000" width="7.000" height="7.000" fill="#00695d"/>
+<rect x="384.800" y="5.800" width="3.400" height="3.400" fill="#ffffff"/>
+<text x="394.00" y="11.00" fill="#00695d" font-size="8.2" font-weight="700" text-anchor="start">F.LM forecast</text>
+<rect x="0.000" y="20.000" width="500.000" height="21.000" fill="#142f42"/>
+<text x="5.00" y="34.00" fill="#ffffff" font-size="8.1" font-weight="700" text-anchor="start">Origin</text>
+<text x="375.00" y="34.00" fill="#ffffff" font-size="8.2" font-weight="700" text-anchor="end">Product</text>
+<text x="436.00" y="34.00" fill="#ffffff" font-size="8.2" font-weight="700" text-anchor="end">F.LM</text>
+<text x="495.00" y="34.00" fill="#ffffff" font-size="8.2" font-weight="700" text-anchor="end">Bias</text>
+<text x="89.50" y="34.00" fill="#ffffff" font-size="8" font-weight="400" text-anchor="middle">-50</text>
+<text x="155.75" y="34.00" fill="#ffffff" font-size="8" font-weight="400" text-anchor="middle">-25</text>
+<text x="222.00" y="34.00" fill="#ffffff" font-size="8" font-weight="400" text-anchor="middle">0</text>
+<text x="288.25" y="34.00" fill="#ffffff" font-size="8" font-weight="400" text-anchor="middle">25</text>
+<rect x="0.000" y="43.000" width="500.000" height="27.500" fill="#f4f7f8"/>
+<text x="5.00" y="60.00" fill="#142f42" font-size="8" font-weight="700" text-anchor="start">NCP 2023</text>
+<rect x="89.100" y="43.000" width="0.800" height="27.500" fill="#dce4e7"/>
+<rect x="155.350" y="43.000" width="0.800" height="27.500" fill="#dce4e7"/>
+<rect x="221.600" y="43.000" width="0.800" height="27.500" fill="#879caa"/>
+<rect x="287.850" y="43.000" width="0.800" height="27.500" fill="#dce4e7"/>
+<rect x="166.982" y="56.000" width="36.929" height="1.600" fill="#869ba7"/>
+<rect x="200.911" y="53.800" width="6.000" height="6.000" fill="#142f42"/>
+<rect x="163.282" y="53.100" width="7.400" height="7.400" fill="#00695d"/>
+<rect x="165.182" y="55.000" width="3.600" height="3.600" fill="#ffffff"/>
+<text x="375.00" y="60.00" fill="#142f42" font-size="8.2" font-weight="400" text-anchor="end">-6.826</text>
+<text x="436.00" y="60.00" fill="#00695d" font-size="8.2" font-weight="400" text-anchor="end">-20.761</text>
+<text x="495.00" y="60.00" fill="#142f42" font-size="8.2" font-weight="700" text-anchor="end">-13.935</text>
+<rect x="0.000" y="72.000" width="500.000" height="27.500" fill="#f4f7f8"/>
+<text x="5.00" y="89.00" fill="#142f42" font-size="8" font-weight="700" text-anchor="start">NCP 2024</text>
+<rect x="89.100" y="72.000" width="0.800" height="27.500" fill="#dce4e7"/>
+<rect x="155.350" y="72.000" width="0.800" height="27.500" fill="#dce4e7"/>
+<rect x="221.600" y="72.000" width="0.800" height="27.500" fill="#879caa"/>
+<rect x="287.850" y="72.000" width="0.800" height="27.500" fill="#dce4e7"/>
+<rect x="96.881" y="85.000" width="184.353" height="1.600" fill="#869ba7"/>
+<rect x="93.881" y="82.800" width="6.000" height="6.000" fill="#142f42"/>
+<rect x="277.535" y="82.100" width="7.400" height="7.400" fill="#00695d"/>
+<rect x="279.435" y="84.000" width="3.600" height="3.600" fill="#ffffff"/>
+<text x="375.00" y="89.00" fill="#142f42" font-size="8.2" font-weight="400" text-anchor="end">-47.215</text>
+<text x="436.00" y="89.00" fill="#00695d" font-size="8.2" font-weight="400" text-anchor="end">+22.353</text>
+<text x="495.00" y="89.00" fill="#142f42" font-size="8.2" font-weight="700" text-anchor="end">+69.567</text>
+<rect x="0.000" y="101.000" width="500.000" height="27.500" fill="#e8f1f4"/>
+<text x="5.00" y="118.00" fill="#142f42" font-size="8" font-weight="700" text-anchor="start">Marand 2022</text>
+<rect x="89.100" y="101.000" width="0.800" height="27.500" fill="#dce4e7"/>
+<rect x="155.350" y="101.000" width="0.800" height="27.500" fill="#dce4e7"/>
+<rect x="221.600" y="101.000" width="0.800" height="27.500" fill="#879caa"/>
+<rect x="287.850" y="101.000" width="0.800" height="27.500" fill="#dce4e7"/>
+<rect x="210.430" y="114.000" width="40.539" height="1.600" fill="#869ba7"/>
+<rect x="207.430" y="111.800" width="6.000" height="6.000" fill="#142f42"/>
+<rect x="247.269" y="111.100" width="7.400" height="7.400" fill="#00695d"/>
+<rect x="249.169" y="113.000" width="3.600" height="3.600" fill="#ffffff"/>
+<text x="375.00" y="118.00" fill="#142f42" font-size="8.2" font-weight="400" text-anchor="end">-4.366</text>
+<text x="436.00" y="118.00" fill="#00695d" font-size="8.2" font-weight="400" text-anchor="end">+10.932</text>
+<text x="495.00" y="118.00" fill="#142f42" font-size="8.2" font-weight="700" text-anchor="end">+15.298</text>
+<rect x="0.000" y="130.000" width="500.000" height="27.500" fill="#e8f1f4"/>
+<text x="5.00" y="147.00" fill="#142f42" font-size="8" font-weight="700" text-anchor="start">Marand 2023</text>
+<rect x="89.100" y="130.000" width="0.800" height="27.500" fill="#dce4e7"/>
+<rect x="155.350" y="130.000" width="0.800" height="27.500" fill="#dce4e7"/>
+<rect x="221.600" y="130.000" width="0.800" height="27.500" fill="#879caa"/>
+<rect x="287.850" y="130.000" width="0.800" height="27.500" fill="#dce4e7"/>
+<rect x="275.016" y="143.000" width="18.643" height="1.600" fill="#869ba7"/>
+<rect x="272.016" y="140.800" width="6.000" height="6.000" fill="#142f42"/>
+<rect x="289.959" y="140.100" width="7.400" height="7.400" fill="#00695d"/>
+<rect x="291.859" y="142.000" width="3.600" height="3.600" fill="#ffffff"/>
+<text x="375.00" y="147.00" fill="#142f42" font-size="8.2" font-weight="400" text-anchor="end">+20.006</text>
+<text x="436.00" y="147.00" fill="#00695d" font-size="8.2" font-weight="400" text-anchor="end">+27.041</text>
+<text x="495.00" y="147.00" fill="#142f42" font-size="8.2" font-weight="700" text-anchor="end">+7.035</text>
+<text x="0.00" y="172.00" fill="#142f42" font-size="7.7" font-weight="700" text-anchor="start">NCP uses vertical estimates from ascending data. Marand uses descending line of sight (LOS).</text>
+<text x="0.00" y="187.00" fill="#475e6e" font-size="8" font-weight="400" text-anchor="start">Bias is forecast minus product mean before rounding. Each point has equal weight within an origin.</text>
+<text x="0.00" y="199.00" fill="#475e6e" font-size="8" font-weight="400" text-anchor="start">NCP downward is negative. LOS shortening is assumed positive. Means use scored sites only.</text>
+</g></svg>

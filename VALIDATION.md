@@ -1,6 +1,22 @@
 # Validation record · 27 December 2026
 
-## Version 0.19.0 · synthetic portability
+## Research release 1.0.0
+
+This edition changes research materials and the checks for the six figures and four tables. The 26-file runtime (Python package 0.19.0) and reference aggregates retain their hashes. Current checks cover the packaged summaries, matched loss identities, graphics and document integrity. No new training, provider download, temporal evaluation or hosted run was performed for this edition.
+
+## Prior hosted comparison · synthetic data only
+
+The expanded workflow was exercised on the previous private revision. Each CPU pair used the same 28 input requests and 140 arrays. Each comparison checked 6,912 training losses and 944 paired directions. The largest change below is an absolute difference in a method MAE across both artificial stages.
+
+| CPU environments | Max absolute MAE difference, mm | Direction changes | Matching complete forecast digests |
+|---|---:|---:|---:|
+| Ubuntu 24.04 versus Windows 2025 | 0.000003385 | 0 / 944 | 0 / 8 |
+| Ubuntu 24.04 versus macOS 15 | 0.101862 | 0 / 944 | 0 / 8 |
+| Windows 2025 versus macOS 15 | 0.101861 | 0 / 944 | 0 / 8 |
+
+The historical checks used x86-64 on Linux and Windows and arm64 on macOS. The project recalculated the comparisons from retained synthetic summaries. See [the six stage-level comparisons](ci/hosted-pairs.csv). These retain the unrounded maxima from the previous audit. The input logs are outside this distribution. Stable directions in this exercise offer no numerical tolerance for real observations.
+
+## Version 0.19.0 · local synthetic portability
 
 This version compares the same artificial histories, missingness and labels across three environments on **one physical machine**. None of the three runs opened real observations. Each completed 72 fits, 6,912 updates, 28 input requests and eight seals. All 140 logical input arrays matched in each pair. No pair matched all predictions for any complete origin. Exact forecast identity and agreement on the sign of an aggregate contrast are different checks.
 
@@ -30,7 +46,7 @@ The InSAR-STFormer protocol envelope has SHA-256 `2043474c5c4f7240510b7e0258ed02
 
 ## Version 0.18.0 · original internal reconstruction
 
-This is an internal reconstruction with an independent project review. No outside replication or peer review is implied. The original H4 blind experiment is closed. The spatial reserve remains excluded.
+This was an internal reconstruction with project-level AI checks. No outside replication or peer review is implied. The original H4 blind experiment is closed. The spatial reserve remains excluded.
 
 ### Historical identity and environment
 

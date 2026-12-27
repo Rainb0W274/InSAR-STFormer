@@ -12,4 +12,4 @@ The `license` field in the citation file describes the software. The distributio
 
 **Suggested figure credit**
 
-Rainb0W274, *When local gains vanish in 360-day InSAR displacement forecasts*, InSAR-STFormer 0.19.0, figure number as shown, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Include the original source link and describe any adaptations. The license is not an endorsement of an adaptation.
+Rainb0W274, *When local gains vanish in 360-day InSAR displacement forecasts*, InSAR-STFormer 1.0.0, figure number or plot title, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Include the original source link and describe any adaptations. The license is not an endorsement of an adaptation.

@@ -8,6 +8,7 @@ INK, GREY, TEAL, RED = "#142f42", "#475e6e", "#00695d", "#aa3921"
 PALE, PEACH, GRID = "#d4efe7", "#f9e0d5", "#dce4e7"
 PAPER = "#f4f7f8"
 WIDTH = 500
+OBS = "NCP uses vertical estimates from ascending data. Marand uses descending line of sight (LOS)."
 
 
 class Chart:
@@ -31,7 +32,7 @@ class Chart:
                f'width="{WIDTH*2}" height="{self.height*2}" role="img" aria-labelledby="title desc">',
                f'<title id="title">{escape(self.title)}</title>',
                f'<desc id="desc">{escape(self.description)}</desc>',
-               f'<metadata>{credit} / InSAR-STFormer 0.19.0 / CC BY 4.0 / https://creativecommons.org/licenses/by/4.0/</metadata>',
+               f'<metadata>{credit} / InSAR-STFormer 1.0.0 / CC BY 4.0 / https://creativecommons.org/licenses/by/4.0/</metadata>',
                '<g font-family="DejaVu Sans, Verdana, Arial, sans-serif">']
         for kind, *item in self.parts:
             if kind == "rect":
@@ -71,9 +72,9 @@ def names(windows: list) -> list[str]:
 
 def design(windows: list) -> Chart:
     chart = Chart("Four ways of preserving the regional mean",
-                  "Development net MAEs at each origin, grouped by block correction.", 197)
-    chart.text(1, 12, "DEVELOPMENT   /   NET MAE IN MM", 9, INK, True)
-    chart.text(499, 12, "Lower is better", 8, GREY, align="end")
+                  "Development net MAEs at each origin, grouped by block correction.", 211)
+    chart.text(1, 12, "DEVELOPMENT   /   NET MAE IN mm", 9, INK, True)
+    chart.text(499, 12, "Columns give the within-block source", 8, GREY, align="end")
     for i, name in enumerate(["Block-centered training", "Region-centered training"]):
         chart.text(191+206*i, 34, name, 9.2, INK, True, "middle")
     for i, label in enumerate([("Retain", "block means"), ("Correct", "block means")]):
@@ -92,6 +93,7 @@ def design(windows: list) -> Chart:
                 chart.text(dx, dy, label, 7.2, GREY)
                 chart.text(dx+84, dy, f'{w["stats"]["methods"][method]["net"]:.3f}',
                            8.8, INK, True, "end")
+    chart.text(1, 205, OBS, 7.7, GREY)
     return chart
 
 
@@ -111,7 +113,7 @@ def contrasts(windows: list, pairs: list, family: str) -> Chart:
     chart = Chart("Primary differences" if primary else "Secondary differences",
                   "Gain in mm is the reference error minus the candidate error. Positive favors "
                   "the candidate. Exact decimal values are available in the comparison table.",
-                  int(bottom)+31)
+                  int(bottom)+43)
     label = "F.LM  /  PRIMARY CONTROLS" if primary else "SECONDARY PAIRS"
     chart.text(1, 10, label, 8.5, INK, True)
     chart.text(499, 10, "Gain in mm   |   positive favors "+("F.LM" if primary else "the first method"),
@@ -151,13 +153,14 @@ def contrasts(windows: list, pairs: list, family: str) -> Chart:
         chart.text(left+(i+.5)*col, bottom+11, n, 8, INK, True, "middle")
     chart.text(4, bottom+25, "Magnitudes below 0.001 mm use five decimal places. Decisions use unrounded gains.",
                7.6, GREY)
+    chart.text(4, bottom+37, OBS, 7.5, GREY)
     return chart
 
 
 def errors(windows: list) -> Chart:
     chart = Chart("Forecast bias and net squared error",
                   "Each bar shows the regional, between-block and within-block percentages "
-                  "of one forecast's mean squared error. Values at right give raw components.", 278)
+                  "of one forecast's mean squared error. Values at right give raw components.", 294)
     colors = ("#364e70", "#d3814b", "#128578")
     chart.text(0, 12, "SQUARED ERROR   /   SHARE OF EACH TOTAL", 8.4, INK, True)
     for j, name in enumerate(("Regional", "Between", "Within")):
@@ -185,35 +188,101 @@ def errors(windows: list) -> Chart:
             data = [label, f'{d["bias"]:+.2f}', f'{d["net"]:.2f}', *[f"{v:.2f}" for v in components]]
             for x, val in zip([102,147,192,385,440,495], data, strict=True):
                 chart.text(x, yy, val, 7.7, TEAL if j == 2 else INK, j == 2, "end")
-    chart.text(1, 271, "Bias and MAE in mm. Raw MSE terms in mm². Each stacked bar sums to 100%.",
+    chart.text(1, 271, "Bias (forecast minus product) and MAE in mm. MSE terms in mm². Bars sum to 100%.",
                8, GREY)
+    chart.text(1, 286, OBS, 7.7, GREY)
     return chart
 
 
-def gains(windows: list) -> Chart:
-    chart = Chart("When local gains vanish", "Changing the within-block forecast from F.G to F.LM "
-                  "reduces the within-block squared error at every origin. Net MAE improves twice.", 216)
-    chart.text(0, 14, "WHEN LOCAL GAINS VANISH", 11.3, INK, True)
-    chart.text(499, 14, "F.G minus F.LM    /    four later origins", 8.6, GREY, False, "end")
-    chart.text(0, 33, "Both methods keep the same regional mean and between-block forecast on all histories.",
-               8.6, GREY)
-    chart.text(1, 60, "Origin", 9.1, INK, True)
-    chart.text(97, 60, "Within-block MSE gain, mm²", 9.1, INK, True)
-    chart.text(302, 60, "Net MAE gain, mm", 9.1, INK, True)
-    for i, (name, w) in enumerate(zip(names(windows), windows, strict=True)):
-        y = 68+i*27
-        chart.rect(0, y, WIDTH, 25.5, PAPER if not i%2 else "#eaf0f3")
-        chart.text(4, y+16, name, 8.7, INK, True)
-        z = w["stats"]["methods"]
-        local = float(z["F.G"]["within"]-z["F.LM"]["within"])
-        net = float(z["F.G"]["net"]-z["F.LM"]["net"])
-        chart.rect(98, y+7, local*9.8, 11, TEAL)
-        chart.text(268, y+16, f"{local:+.3f}", 8.7, TEAL, True, "end")
-        chart.rect(324.5, y+2, .7, 21, "#738897")
-        chart.rect(325+min(net*425, 0), y+7, abs(net*425), 11, TEAL if net>0 else RED)
-        chart.text(495, y+16, f"{net:+.6f}", 8.7, TEAL if net>0 else RED, True, "end")
-    chart.text(1, 192, "Positive gains favor F.LM. Bars use separate linear scales. The tiny NCP 2024 net gain",
-               8.3, GREY)
-    chart.text(1, 205, "is below visual resolution. Extra digits describe arithmetic. Instrument precision may be much lower.",
-               8.3, GREY)
+def gains(rows: list) -> Chart:
+    """Show within and full squared losses at the same scale, then absolute loss."""
+    desc = ("F.G minus F.LM at four later origins. Both squared errors fell in all four. "
+            "Net MAE fell twice. Only the NCP 2023 block resampling range excludes zero. ")
+    desc += " ".join(f"{label} MAE gain {r['net_gain_mm']:+.6f} mm."
+                     for label, r in zip(names(rows), rows, strict=True))
+    chart = Chart("A local gain can disappear under absolute loss", desc, 267)
+    chart.text(1, 13, "FOUR LATER FORECASTS", 10, INK, True)
+    chart.text(499, 13, "F.G minus F.LM    /    positive favors F.LM", 8.3, GREY, False, "end")
+    chart.rect(0, 23, 500, 36, INK)
+    for x, line1, line2 in ((5, "Forecast", "origin"), (81, "Within blocks", "MSE gain, mm²"),
+                            (176, "Scored sites", "MSE gain, mm²"),
+                            (275, "Scored sites", "Net MAE gain, mm")):
+        chart.text(x, 37, line1, 8.6, "#ffffff", True)
+        chart.text(x, 51, line2, 8, "#dcecee")
+    chart.text(493, 51, "Estimate", 8, "#dcecee", False, "end")
+    x0, scale = 331, 280
+    for i, (label, row) in enumerate(zip(names(rows), rows, strict=True)):
+        y = 62 + 35*i
+        chart.rect(0, y, WIDTH, 33.4, PAPER if not i % 2 else "#eaf0f3")
+        chart.text(5, y+14, label, 8.1, INK, True)
+        chart.text(5, y+26, "Vertical" if row["source"] == "ncp" else "LOS", 7.5, GREY)
+        for x, field in [(81, "within_gain_mm2"), (176, "total_gain_mm2")]:
+            v = float(row[field])
+            if not 0 <= v <= 12:
+                raise ValueError("MSE gain outside common chart limits")
+            chart.rect(x, y+7, 78, 5, GRID)
+            chart.rect(x, y+7, 6.5*v, 5, TEAL)
+            chart.text(x, y+26, f"{v:+.4f}", 8.5, INK, True)
+        lo, hi, net = (float(row[k]) for k in ("low_mm", "high_mm", "net_gain_mm"))
+        if not -.2 <= min(lo, net) <= max(hi, net) <= .3:
+            raise ValueError("MAE gain outside chart limits")
+        col = TEAL if net > 0 else RED
+        left, right = x0+scale*lo, x0+scale*hi
+        chart.rect(x0-.4, y, .8, 33.4, "#788f99")
+        chart.rect(left, y+16, right-left, 1.4, INK)
+        for endpoint in (left, right):
+            chart.rect(endpoint-.55, y+12, 1.1, 9, INK)
+        chart.rect(x0+scale*net-2.8, y+13.9, 5.6, 5.6, col)
+        chart.text(494, y+20, f"{net:+.6f}", 8.8, col, True, "end")
+    for x in (81, 176):
+        chart.text(x, 212, "0", 7.6, GREY)
+        chart.text(x+78, 212, "12", 7.6, GREY, align="end")
+    for tick in (-.2, 0, .3):
+        chart.text(x0+scale*tick, 212, f"{tick:+.1f}" if tick else "0", 7.6, GREY, align="middle")
+    chart.text(1, 231, "Squares show mean gains over seeds. Lines span the 2.5th to 97.5th percentiles of paired", 8.2, GREY)
+    chart.text(1, 243, "spatial block resamples. Two ranges are narrower than the marker. Digits show arithmetic only.", 8.2, GREY)
+    chart.text(1, 260, OBS, 7.7, INK, True)
+    return chart
+
+
+def bias(rows: list) -> Chart:
+    """Reconstruct sample means using the archived zero control as a signed reference."""
+    desc = "Mean net displacement at scored sites. "
+    desc += " ".join(f"{label} product {r['observed_mean_mm']:+.3f} mm, "
+                     f"forecast {r['candidate_mean_mm']:+.3f} mm."
+                     for label, r in zip(names(rows), rows, strict=True))
+    chart = Chart("Observed and forecast change at the same sites", desc, 207)
+    chart.text(0, 11, "MEAN 360-DAY CHANGE   /   mm", 9.3, INK, True)
+    for x, col, label in ((296, INK, "Product"), (383, TEAL, "F.LM forecast")):
+        chart.rect(x, 4, 7, 7, col)
+        if col == TEAL:
+            chart.rect(x+1.8, 5.8, 3.4, 3.4, "#ffffff")
+        chart.text(x+11, 11, label, 8.2, col, True)
+    chart.rect(0, 20, WIDTH, 21, INK)
+    chart.text(5, 34, "Origin", 8.1, "#ffffff", True)
+    for x, label in ((375, "Product"), (436, "F.LM"), (495, "Bias")):
+        chart.text(x, 34, label, 8.2, "#ffffff", True, "end")
+    x0, scale = 222, 2.65
+    for tick in (-50, -25, 0, 25):
+        chart.text(x0+tick*scale, 34, str(tick), 8, "#ffffff", False, "middle")
+    for i, (label, row) in enumerate(zip(names(rows), rows, strict=True)):
+        y = 43+29*i
+        obs, pred, diff = (float(row[k]) for k in
+                           ("observed_mean_mm", "candidate_mean_mm", "candidate_bias_mm"))
+        if not -50 <= min(obs, pred) <= max(obs, pred) <= 30:
+            raise ValueError("Sample mean outside displacement scale")
+        chart.rect(0, y, WIDTH, 27.5, PAPER if i < 2 else "#e8f1f4")
+        chart.text(5, y+17, label, 8, INK, True)
+        for tick in (-50, -25, 0, 25):
+            chart.rect(x0+tick*scale-.4, y, .8, 27.5, "#879caa" if not tick else GRID)
+        start, finish = x0+scale*obs, x0+scale*pred
+        chart.rect(min(start, finish), y+13, abs(finish-start), 1.6, "#869ba7")
+        chart.rect(start-3, y+10.8, 6, 6, INK)
+        chart.rect(finish-3.7, y+10.1, 7.4, 7.4, TEAL)
+        chart.rect(finish-1.8, y+12, 3.6, 3.6, "#ffffff")
+        for x, v, color in ((375, obs, INK), (436, pred, TEAL), (495, diff, INK)):
+            chart.text(x, y+17, f"{v:+.3f}", 8.2, color, x == 495, "end")
+    chart.text(0, 172, OBS, 7.7, INK, True)
+    chart.text(0, 187, "Bias is forecast minus product mean before rounding. Each point has equal weight within an origin.", 8, GREY)
+    chart.text(0, 199, "NCP downward is negative. LOS shortening is assumed positive. Means use scored sites only.", 8, GREY)
     return chart

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 197" width="1000" height="394" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 211" width="1000" height="422" role="img" aria-labelledby="title desc">
 <title id="title">Four ways of preserving the regional mean</title>
 <desc id="desc">Development net MAEs at each origin, grouped by block correction.</desc>
-<metadata>Rainb0W274 / InSAR-STFormer 0.19.0 / CC BY 4.0 / https://creativecommons.org/licenses/by/4.0/</metadata>
+<metadata>Rainb0W274 / InSAR-STFormer 1.0.0 / CC BY 4.0 / https://creativecommons.org/licenses/by/4.0/</metadata>
 <g font-family="DejaVu Sans, Verdana, Arial, sans-serif">
-<rect x="0.000" y="0.000" width="500.000" height="197.000" fill="#ffffff"/>
-<text x="1.00" y="12.00" fill="#142f42" font-size="9" font-weight="700" text-anchor="start">DEVELOPMENT   /   NET MAE IN MM</text>
-<text x="499.00" y="12.00" fill="#475e6e" font-size="8" font-weight="400" text-anchor="end">Lower is better</text>
+<rect x="0.000" y="0.000" width="500.000" height="211.000" fill="#ffffff"/>
+<text x="1.00" y="12.00" fill="#142f42" font-size="9" font-weight="700" text-anchor="start">DEVELOPMENT   /   NET MAE IN mm</text>
+<text x="499.00" y="12.00" fill="#475e6e" font-size="8" font-weight="400" text-anchor="end">Columns give the within-block source</text>
 <text x="191.00" y="34.00" fill="#142f42" font-size="9.2" font-weight="700" text-anchor="middle">Block-centered training</text>
 <text x="397.00" y="34.00" fill="#142f42" font-size="9.2" font-weight="700" text-anchor="middle">Region-centered training</text>
 <text x="2.00" y="73.00" fill="#142f42" font-size="9" font-weight="700" text-anchor="start">Retain</text>
@@ -53,4 +53,5 @@
 <text x="489.00" y="154.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">5.421</text>
 <text x="405.00" y="176.00" fill="#475e6e" font-size="7.2" font-weight="400" text-anchor="start">Marand 2021</text>
 <text x="489.00" y="176.00" fill="#142f42" font-size="8.8" font-weight="700" text-anchor="end">4.477</text>
+<text x="1.00" y="205.00" fill="#475e6e" font-size="7.7" font-weight="400" text-anchor="start">NCP uses vertical estimates from ascending data. Marand uses descending line of sight (LOS).</text>
 </g></svg>

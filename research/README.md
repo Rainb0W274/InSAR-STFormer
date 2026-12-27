@@ -2,7 +2,7 @@
 
 [Technical report](report.pdf) · [Editable text](report.md) · [中文摘要](SUMMARY.zh.md) · [Research ledger](evidence.csv) · [Methods](../METHODS.md) · [Data attribution](../SOURCES.md)
 
-**The candidate beat its own background at all four later origins on both metrics. It also lost 146 of 368 required comparisons.** In a matched substitution, block-centered training lowered the average within-block squared error at each origin. Net absolute error improved twice. At the second North China Plain origin, the improvement was only 0.0000521 mm and 3 of 36 blocks exceeded the gain threshold. The other 33 can include ties.
+**The candidate beat its own background at all four later origins on both metrics. It also lost 146 of 368 required comparisons.** In a matched substitution, block-centered training lowered both average within-block and total squared error at each origin. Net absolute error improved twice. At the second North China Plain origin, the improvement was only 0.0000521 mm and 3 of 36 blocks exceeded the gain threshold. The other 33 can include ties.
 
 ![Within-block squared error fell at all four origins while net MAE increased at two.](figures/overview.svg)
 
@@ -12,6 +12,7 @@ The [61-row ledger](evidence.csv) records the original leakage audit, product ch
 
 | What to examine | Figure or table |
 |---|---|
+| How do sample means and errors interact? | [Figure 5](figures/bias.svg) · [Matched gains by origin and seed](tables/matched.csv) |
 | Which terms were fixed before the later evaluation? | [Four development alternatives](figures/01_design.svg) |
 | Which comparisons failed? | [All 368 primary gains](figures/02_primary.svg) |
 | Did the local learner or neighbor substitution help? | [104 secondary gains](figures/03_secondary.svg) |
@@ -23,7 +24,7 @@ Each stage has 368 primary and 104 secondary cells. Of the latter, 32 also appea
 
 ## Rebuild the figures and tables
 
-From the extracted **package root**, use Python 3.11 or 3.12. Choose a new output directory outside the package. The default command uses only the standard library. It checks the three aggregate input digests, every paired direction, the seed reductions and the loss identities. It draws the five SVGs, writes the three CSVs and copies the editable report and Chinese summary. It reads no individual measurements and makes no network requests.
+From the extracted **package root**, use Python 3.11 or 3.12. Choose a new output directory outside the package. The default command uses only the standard library. It checks the three aggregate input digests, every paired direction, the seed reductions and the loss identities. It draws the six SVGs, writes the four CSVs and copies the editable report and Chinese summary. It reads no individual measurements and makes no network requests.
 
 ```sh
 python -I -B -X utf8 research/build.py --out ../insar-stformer-figures
@@ -35,7 +36,7 @@ For the PDF, use a separate environment. This example uses uv outside the traini
 uv run --no-project --python 3.12 --with-requirements research/requirements.txt python -I -B -X utf8 research/build.py --out ../insar-stformer-report --pdf
 ```
 
-The PDF contains selectable vector figures. The Markdown text, historical ledger and bibliography are edited by hand. Only the numerical supplements and figure geometry are calculated from the reference records. Changing PDF libraries or font rendering can change byte-level hashes. The SVGs are self-contained and use the viewer's local fonts.
+The PDF contains selectable vector figures. The Markdown narrative, historical ledger and bibliography are maintained separately from the numeric builder. See [AI use](../AI_USE.md) for the roles of AI tools in research, analysis, plotting and writing. Changing PDF libraries or font rendering can change byte-level hashes. The SVGs are self-contained and use the viewer's local fonts.
 
 ## Scope
 

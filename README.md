@@ -1,20 +1,41 @@
-# InSAR-STFormer · When local gains vanish in 360-day InSAR displacement forecasts
+# InSAR-STFormer
 
-**InSAR-STFormer** stands for *InSAR Spatiotemporal Transformer*. The Python package is `insar_stformer` and the neural model is `InSARSTFormer`. The evaluated candidate F.LM combines neural and regression components.
+[中文](README.zh.md) · [Technical report](research/report.pdf) · [Figures and tables](research/README.md) · [61 research records](research/evidence.csv) · [AI use](AI_USE.md) · [Citation](CITATION.md)
 
-[Technical report](research/report.pdf) · [Research ledger](research/evidence.csv) · [Figures and tables](research/README.md) · [CI](ci/README.md) · [Version notes](RELEASE_NOTES.md)
+**When does a better local forecast reduce the error in 360-day displacement?** We used eight 90-day increments and site geometry to forecast the next four increments. We compared forecasts within the North China Plain and Marand, Iran. The products measure different displacement components, so we report them separately.
 
-![Within-block error decreased at all four origins while net MAE increased at two.](research/figures/overview.svg)
+**The primary hypothesis failed in both regions.** The frozen candidate F.LM improved on its own residual ridge background in all eight comparisons. It beat only 4 of 46 references on both metrics at every later origin. Repeating the median historical increment yielded lower net mean absolute error (MAE) at three of the four origins.
 
-A model can improve the local pattern while leaving the regional mean wrong. In this matched comparison, the local component improved in all four later windows. Net MAE improved twice. One improvement was just 0.000052 mm, with 3 of 36 blocks exceeding the gain threshold. The other 33 include possible ties. The report explains how averaging and cancellation affect the result.
+| Later forecasts | Primary gains | Losses | Ties | All-controls criterion |
+|---|---:|---:|---:|---|
+| North China Plain · vertical estimate | 104 | 80 | 0 | Failed |
+| Marand · descending line of sight | 118 | 66 | 0 | Failed |
+| Both archives · four origins | 222 | 146 | 0 | Failed |
 
-[中文操作说明](README.zh.md) · [Verification results](VALIDATION.md) · [Experimental design](METHODS.md) · [Sources and terms](SOURCES.md) · [Attribution and release status](CITATION.md)
+Each row of evidence compares one reference with F.LM at one origin on one metric. The two metrics are MAE of the 360-day sum and mean MAE of the four increments. The 368 comparisons reuse locations, methods and dates. They cannot be counted as independent trials. [All comparisons](research/tables/contrasts.csv) · [Frozen rule](METHODS.md)
 
-**Research question.** When can a better local forecast fail to improve a 360-day displacement forecast? Refit the frozen candidate F.LM, 46 primary controls and four additional probes. Evaluate two development and two later origins in each of two regions.
+## Why the local gains can disappear
 
-**Original finding.** F.LM improved 222 of 368 primary comparisons on the later origins and lost 146. Neither region met the predeclared all-controls requirement. A correct reproduction of this negative result should finish successfully. The later outcomes are already known. No new blind or spatial test is conducted.
+![Changing the within-block source reduced within-block MSE four times. Net MAE improved only twice.](research/figures/overview.svg)
 
-## Check the result on any laptop
+F.G and F.LM share a background and the same between-block forecast on all sites with complete histories. Changing the source of the local correction reduced both the within-block and total mean squared error at all four origins, averaged over seeds. Net MAE improved twice. Only the North China 2023 spatial resampling range lay entirely above zero. For North China 2024 the improvement was just 0.000052 mm and depended on which sites could be scored. Squared and absolute losses can rank the same forecasts differently. [Matched gains by seed and origin](research/tables/matched.csv)
+
+In North China in 2024 the mean change at scored sites was −47.215 mm. F.LM forecast +22.353 mm. A redistribution that preserves a large mean error has little room to lower absolute error once most site errors point the same way. [Observed and forecast means](research/figures/bias.svg) · [Loss identities](research/DIAGNOSTICS.md)
+
+InSAR-STFormer stands for *InSAR Spatiotemporal Transformer*. F.LM combines two neural corrections with ridge regression. Its message slots repeat each site's own history. Group statistics and geometry still enter the calculation. A separate neighbor substitution tests the identity of nearby sites. The primary result cannot establish that real neighbor messages improve prediction.
+
+## Choose a starting point
+
+| Goal | Inputs | What a successful run means |
+|---|---|---|
+| Audit the numbers below | Python standard library and supplied summaries | The arithmetic reproduces the recorded decisions, including failure of H4. |
+| [Rebuild the graphics](research/README.md) | Same summaries and standard library | Vector charts and tables can be regenerated without observations. |
+| [Run the full synthetic experiment](#start-with-no-observations) | Locked CPU environment | The readers, fitting and scoring work on generated data. |
+| [Replay the known observations](#rebuild-from-the-registered-originals) | Original products and reference GPU environment | Checks the existing retrospective result. The temporal holdout has already been seen. |
+
+**Research release 1.0.0** · Python package `insar_stformer` 0.19.0 · model `InSARSTFormer`. The release adds research materials while retaining the validated computation and dependency lock. [Version notes](RELEASE_NOTES.md) · [Validation history](VALIDATION.md) · [CI](ci/README.md)
+
+## Check the result offline
 
 For a quick inspection, use Python 3.11 with the standard library. The command below checks the method roster and seed averages, reconstructs all 944 comparisons across both stages and writes a bilingual chart to a new file. It uses the bundled summaries and performs no model training.
 
@@ -67,9 +88,9 @@ This command obtains missing originals, checks both files, fits all methods from
 | CPU development comparison, report deviations | `uv run --frozen --extra cpu python -I -B run.py portable --download` |
 | Check a completed output inventory | `python -I -B verify.py --run runs/RUN_NAME` |
 
-On other hardware, start with the CPU synthetic mode. The CPU lock covers Windows x86-64, Linux x86-64 and macOS arm64. Windows and Linux under WSL2 were exercised locally. The [CI workflow](ci/README.md) also targets Apple Silicon. CPU portable mode has no path to the later observations. Its numerical match must be read from the comparison report and cannot certify a reference GPU run.
+On other hardware, start with the CPU synthetic mode. The CPU lock covers Windows x86-64, Linux x86-64 and macOS arm64. Windows and Linux under WSL2 were exercised locally. Previous [hosted checks](ci/README.md) exercised all three CPU platforms, including Apple Silicon. CPU portable mode has no path to the later observations. Its numerical match must be read from the comparison report and cannot certify a reference GPU run.
 
-The original archives require 554,513,636 bytes together, plus environment, cache, working memory and outputs. The CUDA wheel and its cached copy require several additional GB. Use these relative filenames for an offline mirror, or pass an absolute canonical `--data` directory. No extraction is required.
+The original archives require 554,513,636 bytes together, plus environment, cache, working memory and outputs. Allow several additional GB for the CUDA wheel and its cache. For offline use, keep these relative filenames, or pass an absolute canonical `--data` directory. No extraction is required.
 
 ```text
 downloads/ncp/InSAR_Deformation.zip
@@ -90,4 +111,10 @@ Every run has a fresh UTC directory under `runs/` or a previously absent `--out`
 
 No point histories, per-site identifiers, model weights or raw arrays are distributed or saved by the training command. Keep local receipts private until reviewed. The checksum file detects accidental changes relative to its recorded contents. Verify the archive digest through a trusted channel for provenance.
 
-This release candidate contains the entire **frozen H4 training and evaluation path**. Earlier development searches, retired pipelines and the original blind custody mechanism are outside its scope. [MIT](LICENSE) covers the original software. The original report and figures use [CC BY 4.0](RIGHTS.md). No archival DOI or public release is claimed.
+## Scope, AI disclosure and reuse
+
+The complete frozen H4 training and evaluation path is included. Early searches, retired pipelines and the original blind custody process are outside this distribution. The code admits only the prescribed core samples. Whole-file transfers and decompression can cover a wider area. Upstream inversion, product release timing and reference choice limit interpretation. These archived same-area comparisons cannot establish real-time skill or transfer to unseen regions.
+
+OpenAI Codex and AI subagents contributed substantially to design, code, execution, analysis, plotting, internal review and writing. Figures are computed from recorded summaries. External peer review and independent team replication remain outstanding. [Full disclosure](AI_USE.md)
+
+Original software uses [MIT](LICENSE). Original text of the report and figures use [CC BY 4.0](RIGHTS.md). [Source products](SOURCES.md) retain their own terms. Cite the [research release](CITATION.md) and the original data products separately.

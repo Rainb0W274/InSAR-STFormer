@@ -26,7 +26,8 @@ LABELS = ("Overview", "Context", "Observations", "Design", "Protocol",
 FONT = {"Text": "Vera", "Head": "VeraBd", "Label": "Vera"}
 WIDTHS = {"Development": [0.234, 0.477, 0.289],
           "Product": [0.238, 0.166, 0.219, 0.131, 0.132, 0.114],
-          "Origin": [0.185, 0.15, 0.15, 0.16, 0.195, 0.16]}
+          "Origin": [0.162, 0.122, 0.122, 0.134, 0.135, 0.135, 0.19],
+          "Window": [0.192, 0.175, 0.175, 0.16, 0.135, 0.163]}
 
 
 def paragraph(text: str, family: str, size: float, ink: str = INK,
@@ -50,7 +51,7 @@ def grid(lines: list[str], scale: float) -> Table:
     weights = WIDTHS.get(rows[0][0].split()[0], [0.252, 0.16, 0.16, 0.214, 0.214])
     widths = [x * WIDTH for x in weights]
     body = []
-    size = (8.5 if len(weights) == 6 else 8.95) * scale
+    size = {6: 8.5, 7: 8.1}.get(len(weights), 8.95) * scale
     for i, row in enumerate(rows):
         line = []
         for j, (val, width) in enumerate(zip(row, widths, strict=True)):
@@ -137,7 +138,7 @@ def render(source: str, author: str, charts: dict, path: Path) -> None:
     pdf = Canvas(output, pagesize=A4, pageCompression=1, invariant=1)
     pdf.setTitle(source.splitlines()[0].strip("# "))
     pdf.setAuthor(author)
-    pdf.setCreator("InSAR-STFormer 0.19.0 / research")
+    pdf.setCreator("InSAR-STFormer 1.0.0 / research")
     pdf.setDateFormatter(lambda *_: "D:20261227")
     pdf.setSubject("Retrospective temporal evaluation of InSAR displacement forecasts")
     for number, (page, label) in enumerate(zip(pages, LABELS, strict=True), 1):
@@ -161,7 +162,7 @@ def render(source: str, author: str, charts: dict, path: Path) -> None:
         pdf.line(MARGIN, H - 42, W - MARGIN, H - 42)
         pdf.line(MARGIN, 39, W - MARGIN, 39)
         pdf.setFillColor(colors.HexColor(MUTED))
-        pdf.drawString(MARGIN, 23, "TECHNICAL REPORT     /     27 DEC 2026     /     0.19.0")
+        pdf.drawString(MARGIN, 23, "TECHNICAL REPORT     /     27 DEC 2026     /     1.0.0")
         pdf.drawRightString(W - MARGIN, 23, f"{number:02d}   /   {len(pages)}")
         for obj, x, y, height, callout in items:
             if callout:

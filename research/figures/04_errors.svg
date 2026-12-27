@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 278" width="1000" height="556" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 294" width="1000" height="588" role="img" aria-labelledby="title desc">
 <title id="title">Forecast bias and net squared error</title>
 <desc id="desc">Each bar shows the regional, between-block and within-block percentages of one forecast&#x27;s mean squared error. Values at right give raw components.</desc>
-<metadata>Rainb0W274 / InSAR-STFormer 0.19.0 / CC BY 4.0 / https://creativecommons.org/licenses/by/4.0/</metadata>
+<metadata>Rainb0W274 / InSAR-STFormer 1.0.0 / CC BY 4.0 / https://creativecommons.org/licenses/by/4.0/</metadata>
 <g font-family="DejaVu Sans, Verdana, Arial, sans-serif">
-<rect x="0.000" y="0.000" width="500.000" height="278.000" fill="#ffffff"/>
+<rect x="0.000" y="0.000" width="500.000" height="294.000" fill="#ffffff"/>
 <text x="0.00" y="12.00" fill="#142f42" font-size="8.4" font-weight="700" text-anchor="start">SQUARED ERROR   /   SHARE OF EACH TOTAL</text>
 <rect x="262.000" y="4.000" width="8.000" height="8.000" fill="#364e70"/>
 <text x="274.00" y="11.00" fill="#475e6e" font-size="8" font-weight="400" text-anchor="start">Regional</text>
@@ -136,5 +136,6 @@
 <text x="385.00" y="249.00" fill="#00695d" font-size="7.7" font-weight="700" text-anchor="end">49.49</text>
 <text x="440.00" y="249.00" fill="#00695d" font-size="7.7" font-weight="700" text-anchor="end">45.06</text>
 <text x="495.00" y="249.00" fill="#00695d" font-size="7.7" font-weight="700" text-anchor="end">59.71</text>
-<text x="1.00" y="271.00" fill="#475e6e" font-size="8" font-weight="400" text-anchor="start">Bias and MAE in mm. Raw MSE terms in mm². Each stacked bar sums to 100%.</text>
+<text x="1.00" y="271.00" fill="#475e6e" font-size="8" font-weight="400" text-anchor="start">Bias (forecast minus product) and MAE in mm. MSE terms in mm². Bars sum to 100%.</text>
+<text x="1.00" y="286.00" fill="#475e6e" font-size="7.7" font-weight="400" text-anchor="start">NCP uses vertical estimates from ascending data. Marand uses descending line of sight (LOS).</text>
 </g></svg>

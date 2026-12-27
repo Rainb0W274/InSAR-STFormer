@@ -12,8 +12,11 @@ For a reference minus a candidate, net gain is the difference in absolute bias p
 
 | File | Interpretation |
 |---|---|
+| [matched.csv](tables/matched.csv) | Four later origins, F.G minus F.LM. The scoring counts, spatial ranges and fields for seeds 42, 123 and 2026 accompany the mean gains. The within, between and regional gains add to the total MSE gain in mm². The separate net MAE gain is in mm. The observed mean is minus the bias of zero change. The F.LM mean adds its bias to that observed mean. Means refer to scored sites. |
 | [runs.csv](tables/runs.csv) | One row per original method-run and origin, 396 total. Blank seed denotes an unlabeled single run, 43 denotes boosting. The other runs use 42, 123 and 2026. four_step_mm is 4P. |
 | [pairs.csv](tables/pairs.csv) | Each of 184 primary and 52 secondary net pairs once within its family. Sixteen net comparisons belong to both. All differences are reference minus candidate. four_step_gain_mm is 4∆P. R_difference_mm and T_difference_mm are changes in cancellation, with no inherent preference. |
+
+All three spatial terms use the same population within an origin. Even when the total MSE improvement equals the within-block improvement, MAE can increase. At Marand 2022 the two squared measures improved by 0.667558 mm² on average. Only one seed improved on either squared measure. The average net MAE gain was negative. Block resampling reweights scored errors without training a new model. It cannot bound the gain in a new year.
 
 For NCP 2024 the F.G to F.LM change has ∆R of zero at reported precision. The net gain of 0.0000521 mm matches the change in mean absolute bias. Both forecasts preserve the full history mean. Only 18,941 of 18,956 histories contributed to scoring. A zero-sum correction on the original population need not sum to zero on the scored subset. No omitted site's actual future value is known from this argument.
 

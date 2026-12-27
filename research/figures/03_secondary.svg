@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 275" width="1000" height="550" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 287" width="1000" height="574" role="img" aria-labelledby="title desc">
 <title id="title">Secondary differences</title>
 <desc id="desc">Gain in mm is the reference error minus the candidate error. Positive favors the candidate. Exact decimal values are available in the comparison table.</desc>
-<metadata>Rainb0W274 / InSAR-STFormer 0.19.0 / CC BY 4.0 / https://creativecommons.org/licenses/by/4.0/</metadata>
+<metadata>Rainb0W274 / InSAR-STFormer 1.0.0 / CC BY 4.0 / https://creativecommons.org/licenses/by/4.0/</metadata>
 <g font-family="DejaVu Sans, Verdana, Arial, sans-serif">
-<rect x="0.000" y="0.000" width="500.000" height="275.000" fill="#ffffff"/>
+<rect x="0.000" y="0.000" width="500.000" height="287.000" fill="#ffffff"/>
 <text x="1.00" y="10.00" fill="#142f42" font-size="8.5" font-weight="700" text-anchor="start">SECONDARY PAIRS</text>
 <text x="499.00" y="10.00" fill="#475e6e" font-size="8" font-weight="400" text-anchor="end">Gain in mm   |   positive favors the first method</text>
 <rect x="0.000" y="18.000" width="500.000" height="35.000" fill="#142f42"/>
@@ -264,4 +264,5 @@
 <text x="426.50" y="255.80" fill="#142f42" font-size="8" font-weight="700" text-anchor="middle">10</text>
 <text x="475.50" y="255.80" fill="#142f42" font-size="8" font-weight="700" text-anchor="middle">4</text>
 <text x="4.00" y="269.80" fill="#475e6e" font-size="7.6" font-weight="400" text-anchor="start">Magnitudes below 0.001 mm use five decimal places. Decisions use unrounded gains.</text>
+<text x="4.00" y="281.80" fill="#475e6e" font-size="7.5" font-weight="400" text-anchor="start">NCP uses vertical estimates from ascending data. Marand uses descending line of sight (LOS).</text>
 </g></svg>

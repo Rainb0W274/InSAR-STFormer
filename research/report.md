@@ -4,17 +4,15 @@
 
 ## Abstract
 
-A spatial correction can improve the pattern of a displacement forecast while leaving a large regional bias. We examined when this happens in two fixed interferometric synthetic aperture radar (InSAR) archives. We forecast four 90-day displacement increments in the North China Plain and Marand, Iran, using displacement history and geometry. After development, we froze one candidate and compared it with 46 references at two later origins per archive. The candidate preserved its residual ridge background's regional mean over all sites with complete histories. It improved both net and mean increment absolute error over that background at all four origins. Yet it beat only four references consistently and failed 146 of 368 required comparisons. A historical median had lower net error at three origins. In a matched comparison, a locally centered training task reduced seed-averaged within-block squared error at all four origins. Net absolute error improved twice, once by just 0.000052 mm. At the later North China Plain origin, the candidate's 69.57 mm net mean absolute error equalled the magnitude of its signed bias at recorded precision. We show how a change of scoring support and cancellation between increments affect apparent gains. These retrospective, same-area results do not establish operational performance or geographic transfer.
+We asked whether a spatial correction that improves local forecasts also reduces the error in 360-day displacement. We used fixed interferometric synthetic aperture radar (InSAR) products covering the North China Plain (vertical estimates) and Marand, Iran (descending line of sight). The candidate predicts four 90-day increments from eight past increments and site geometry.
 
-## 1   Which part of a spatial forecast helped?
+After development we froze one candidate, F.LM, and 46 references. At two later origins per archive, F.LM improved both mean absolute errors (MAE) over its own residual ridge background. It beat only four references consistently and lost 146 of 368 required comparisons. Both regions failed the primary criterion. A historical median achieved lower net MAE at three origins.
 
-A map can capture differences between nearby sites while putting the entire area too high or too low. Conversely, a model can improve a regional mean while providing little information about where displacement will occur. These errors have different consequences for a forecast of the net change at a site.
+## 1   Which improvement reached the final forecast?
 
-We ask three linked questions. Does the identity of a neighbor add information beyond the training task? What changes if a forecast can redistribute displacement between blocks but must retain an existing regional mean? When does an improvement in a component reach the absolute error on the original displacement scale?
+![Matched comparison. Within-block and total mean squared error (MSE) use the same scale. The separate MAE panel shows the error in net displacement. See Tables 4 and 5.](figures/overview.svg)
 
-We follow these questions from development interventions to one fixed temporal evaluation. The primary claim concerned consistent superiority. Its failure motivates a narrower, testable result about which errors a mean-preserving correction can remove. The loss identities used to interpret that failure were applied after the evaluation.
-
-> Keywords   InSAR   /   displacement   /   spatial forecasts   /   temporal validation
+Replacing one local prediction component lowered both within-block and total net MSE at all four origins, averaged over three seeds. Net MAE improved twice, once by only 0.000052 mm. We examine how the loss function, scoring population and cancellation across increments affect this result. These explanations use already scored forecasts. The evidence concerns later dates in the same areas. Real-time skill and geographic transfer remain untested.
 
 <!-- page -->
 
@@ -47,7 +45,7 @@ Table 1. Exploratory results. H1 to H3 followed earlier development inspections.
 
 ### 3.1   Information available to a forecast
 
-North China Plain (NCP) vertical estimates use ascending observations, January 2015 as time reference and GNSS control [9,10]. We interpret subsidence as negative. Horizontal motion can affect these estimates. We assign monthly estimates to month ends. Marand uses descending frame 079D_05210_131313, exported December 2025 and catalogued May 2026 [11,12]. We assume frame-relative line-of-sight shortening is positive. Reference motion can affect increments. We kept native signs and fitted each product separately.
+North China Plain (NCP) vertical estimates use ascending observations, a January 2015 reference and GNSS control [9,10]. Downward is negative. Horizontal motion can affect these values. Monthly files named for month starts are assigned month ends. Version 1 was released on 6 December 2026. Marand uses descending frame 079D_05210_131313, exported in December 2025 and catalogued on 22 May 2026 [11,12]. Its reference lies inside the frame but outside the core. We assume line-of-sight (LOS) shortening is positive. The sign of this export lacks an independent check. We retained both native signs, made no LOS-to-vertical conversion and fitted each product separately.
 
 Eight consecutive 90-day increments predict four jointly. Endpoints use exact observations or linear interpolation. Separately for history and labels, every native sample from the first left to the final right support must be finite, including unused interior dates. Intervals cannot exceed 90 days. Every Marand gap flag in that span must be zero. Zero displacement is valid. Zero publication lag defines the retrospective calendar. No external drivers enter the forecast.
 
@@ -64,7 +62,9 @@ Table 2. Evaluation in execution order. Counts are site-origin records. Blocks s
 
 NCP training origins fell on 30 September in 2017-2020. Development used 2021 and 2022. Marand used 28 February 2018 and 23 February 2019 for training, then 1 March 2020 and 24 February 2021 for development. Only mature training labels entered fitting. We selected the candidate after development, froze the design locally and used one scoring pass. There was no public preregistration timestamp.
 
-History eligibility determined the graph, centering and predictions. The common scoring subset required all four outcomes. Earlier label checks share 13 and 30 native dates with the next history checks in NCP and Marand. We sealed each earlier forecast before admitting its successor's history, kept parameters fixed and sealed all forecasts before requesting evaluation labels. This order limits downstream leakage [13]. NCP development extended to 30 September 2023, later than both Marand test origins. The design therefore supplies a separate temporal holdout within each archive, with no common prospective issue date.
+Only complete histories determined graph membership and prediction centering. Scoring also required all four outcomes. In each product the first later label and the next history share native support dates (13 in NCP, 30 in Marand). We sealed forecasts in order and requested evaluation labels only after all forecasts were sealed [13]. NCP development labels extend to 30 September 2023, later than both Marand evaluation origins. These are within-product holdouts without a common prospective issue date.
+
+At zero extra lag, the last support for each label coincides with the next origin where one exists. The archived 30- and 90-day delay scenarios each remove the last required input at all 14 origins and break all 12 successive label handoffs. This tests the calendar only. It gives no delayed-forecast scores.
 
 <!-- page -->
 
@@ -72,9 +72,9 @@ History eligibility determined the graph, centering and predictions. The common 
 
 ### 4.1   Backgrounds and forecast components
 
-Direct ridge D predicts increments from the site's history. Residual ridge F adds a self-history correction learned on forward training errors. Those errors came from three annual origins in NCP and one in Marand. Ridge standardized features on the fitting histories and penalized slopes by 0.1 times the labeled row count, leaving the intercept free. Let H denote the chosen background, F for the primary forecast and D for a secondary comparison.
+Direct ridge D predicts increments from site history. Residual ridge F adds a correction fitted to observed minus forward-predicted increments using self history. NCP supplied three such training origins and Marand one. Ridge standardized features on fitting histories and penalized slopes by 0.1 times the labeled row count with a free intercept. H denotes the background, F in the primary forecast or D in a secondary comparison.
 
-At each horizon, J broadcasts the history population mean and B broadcasts each block mean. The native grid uses 25 by 25 pixel blocks anchored at the core corner, retaining partial blocks. All sites have equal weight. Write C = I − B for the within-block operator and M = B − J for the between-block operator. The outputs zL and zG come from block-centered and region-centered training, respectively. Each model was fitted separately and shared parameters across sites in one archive. Centering changes inputs, scale, targets and the predictions entering the loss together. Training target means use labeled sites. Prediction centering uses all complete histories.
+At each horizon, J broadcasts the history population mean and B broadcasts each block mean. We use 25 by 25 pixel blocks anchored at the core corner, retaining partial blocks. All sites have equal weight. Write C = I − B for the within-block operator and M = B − J for the between-block operator. The outputs zL and zG come from block-centered and region-centered training, respectively. Each model was fitted separately and shared parameters across sites in one archive. Centering changes inputs, scale, targets and the predictions entering the loss together. Training target means use labeled sites. Prediction centering uses all complete histories.
 
 ![Figure 1. Development forecasts and their net MAEs in mm. Rows change the between-block term. Columns change the origin of the within-block prediction. The lower left forecast with H = F became the fixed candidate.](figures/01_design.svg)
 
@@ -90,7 +90,7 @@ For either background, set m = M(zG − H)/2, L = H + C(zL − H)/2 and LC = H +
 
 We used a one-layer InSAR-STFormer of width 16 with two attention heads. Each neural fit used 96 AdamW updates, learning rate 0.001, weight decay 0.01, gradient norm cap 1 and dropout 0.1. The training loss combined Smooth L1 terms on increments and net change. Runs used seeds 42, 123 and 2026. We retained every run. Histogram gradient boosting (HGB) used one fixed seed, 43.
 
-In both candidate branches the eight message slots repeat the focal displacement history. They retain distances from the nominal 4 km ring. With identical values v and normalized attention weights, the weighted sum at evaluation equals v. Distances can affect training under dropout. Centering and projection still use information from other sites. The candidate's comparison with its own background cannot establish a benefit from real neighbor messages.
+Both neural branches have zero coordinate inputs. The eight spatial slots repeat the focal history and retain distances from a nominal 4 km ring, with no hard 4 km cutoff. Identical values v and normalized attention give v in each head at inference. Distance can still affect training with dropout. Centering and projection use other sites. The primary comparison cannot identify a benefit from real neighbor messages, spatial attention, temporal attention or distance alone.
 
 Controls include zero change, last, seasonal and median extrapolations, direct and corrected ridge, HGB, local and block predictors, graph replacements, shrinkage and matched combinations. The median repeats the median of the eight increments four times. The 46 references include related variants. The supplementary protocol lists every label in order. The secondary-only forecast D.L is algebraically identical to the primary reference P00. Each origin has 51 method labels and 99 run records.
 
@@ -100,7 +100,7 @@ For site i and increment h let e(i,h) be prediction minus observation in mm, and
 
 > A = mean over sites of |E(i)|.      P = mean over sites and steps of |e(i,h)|.
 
-We average A and P across runs after computing absolute errors. The gain for each loss is reference minus candidate. Coverage requires at least 500 scored sites and at least four blocks with 25 or more scored sites each. Each occupied history block must have at least nine sites. We draw occupied blocks with replacement 2,000 times per origin, sharing draws across methods and retaining all sites with multiplicity. The 2.5th and 97.5th percentiles describe spatial sensitivity at that origin. Dependence can persist across blocks and years [14].
+We average A and P across runs after computing absolute errors. The gain for each loss is reference minus candidate. Before scoring, an occupied history block with fewer than nine sites halts the computation. Scoring coverage requires at least 500 sites and four or more blocks of at least 25 scored sites each. The paired spatial resampling uses 2,000 draws of occupied blocks with replacement per origin, retaining sites with multiplicity. It reweights fixed site losses without refitting or projecting again. The 2.5th and 97.5th percentiles describe sensitivity to spatial composition at that origin [14].
 
 ### 5.3   Primary hypothesis H4
 
@@ -140,13 +140,15 @@ Table 3. Selected interpretable comparators. Lower MAE is better. Dates identify
 
 F.LM improved on F in all eight cells. Five block resampling ranges spanned zero. F had higher net MAE than D at every origin. Both the median and zero change achieved lower net MAE than F.LM on three dates. HGB also beat F.LM in net MAE on three dates, with a different exception. At the later NCP origin, the 0.00737 mm gain over F accompanied an 18.706 mm loss to D. Even a favorable comparison with the starting forecast can coexist with a large deficit against a simpler alternative.
 
-In Table 3 order, 2, 34, 8 and 1 references beat F.LM on both metrics at a given origin. These counts are descriptive. F.LM beat 11 references on both metrics at both NCP dates and five at both Marand dates. The intersection contained four names. Development had already failed 50 conditions despite beating 17 references throughout. Its origins informed selection. The change in counts alone cannot diagnose overfitting.
+In Table 3 order, 2, 34, 8 and 1 references beat F.LM on both metrics. F.LM beat 11 references throughout NCP and five throughout Marand. Four appeared in both lists. Development informed selection and had already failed 50 conditions.
+
+Net and step MAE improved in 90 and 132 of 184 comparisons, respectively. Of 368 primary gains, 215 exceeded 0.001 mm, 210 exceeded 0.01 mm and 186 exceeded 0.1 mm. Separately, 201 exceeded 0.1% of the reference MAE. These descriptive screens leave H4 unchanged.
 
 <!-- page -->
 
 ## 6.3   Every primary reference
 
-![Figure 2. All 368 registered differences, in mm. Each cell is reference minus F.LM, so positive gains favor the candidate. The four labels beaten across all eight columns were F.LC, res_self (F), res_near and shrink46. The comparison table retains unrounded gains. The source summaries include the individual seed contrasts.](figures/02_primary.svg)
+![Figure 2. All 368 primary differences, in mm. Each cell is reference minus F.LM, so positive gains favor the candidate. The four labels beaten across all eight columns were F.LC, res_self (F), res_near and shrink46. The comparison table retains unrounded gains. The source summaries include the individual seed contrasts.](figures/02_primary.svg)
 
 <!-- page -->
 
@@ -160,7 +162,7 @@ At each NCP origin, adding the between-block term to L improved both losses unde
 
 ### 7.2   Neighbor identity and the local learner
 
-Replacing the repeated histories in F.L with real ring-neighbor histories improved both MAEs only at the later Marand origin, by 0.00805 and 0.00150 mm. Both block resampling ranges included zero. This tests a single graph substitution. The full secondary set contained 60 positive and 44 negative differences.
+Replacing repeated self histories in F.L with real ring-neighbor histories during training and prediction improved both MAEs only at the later Marand origin, by 0.00805 and 0.00150 mm. Both spatial ranges included zero. This substitution concerned F.L alone. The study did not make it in the full F.LM candidate. The secondary set contained 60 positive and 44 negative differences.
 
 F.LM beat F.RM on both metrics at the first NCP and second Marand origins, and lost both elsewhere. F.RM changes the local learner to ridge while retaining the global network. The objectives also differ. This comparison cannot isolate an attention mechanism. At the later Marand origin F.LM gained 3.561 mm in net MAE over F yet lost 0.681 mm to the fixed shrinkage control F.S = F.L − M(F)/2.
 
@@ -172,11 +174,11 @@ F.LM beat F.RM on both metrics at the first NCP and second Marand origins, and l
 
 Let b be the mean signed net error, and b(k) the mean in block k, recomputed on the scored population for each run. Net mean squared error (MSE) is the sum of b², the site-weighted mean of (b(k) − b)² and the mean squared deviation of each error from its block mean. We average the three terms separately over runs. Their shares describe squared error only.
 
-![Figure 4. Signed bias and the registered squared-error components. This display was prepared after scoring. Each group shows the two ridge backgrounds and the candidate. Columns report signed bias, MAE and MSE components in physical units.](figures/04_errors.svg)
+![Figure 4. Signed bias and the archived squared-error components. This display was prepared after scoring. Each group shows the two ridge backgrounds and the candidate. Columns report signed bias, MAE and MSE components in physical units.](figures/04_errors.svg)
 
 At NCP 2024, moving from F to F.LM reduced the between-block component from 369.37 to 273.05 mm² and the within-block component from 248.09 to 159.32 mm². The regional term changed from 4,839.58 to 4,839.60 mm² and accounted for 91.80% of F.LM net MSE. D had a much smaller regional term of 2,586.17 mm². Among scored sites, mean observed change was −47.215 mm and F.LM predicted +22.353 mm, a bias of +69.567 mm calculated from unrounded means. These are grid averages relative to the product reference.
 
-Across F.G and F.LM, replacing only the within-block source reduced the seed-averaged within-block component on every date (Table 4). The change was uneven across runs. On Marand 2022 the reductions were −1.028, −0.513 and +3.544 mm². Only the third run improved this component.
+Replacing the within-block source in F.G with that in F.LM reduced the average within-block component and the full net MSE at every origin (Table 4). Individual runs differed. At Marand 2022 the within-block reductions were −1.028, −0.513 and +3.544 mm². Only the third seed improved this component.
 
 <!-- page -->
 
@@ -184,26 +186,28 @@ Across F.G and F.LM, replacing only the within-block source reduced the seed-ave
 
 This post-hoc calculation adapts the quantity and allocation decomposition of Pontius [15, Chapters 8-9]. Take sites as strata with four increments each. At each origin and for each run define R = A − |b| and T = 4P − A. The triangle inequality gives R and T nonnegative. Averaging over runs follows the decomposition.
 
-> Net MAE A = |b| + R.      Four times step MAE 4P = |b| + R + T.
+> Net MAE A = |b| + R.      Sum of step MAEs 4P = |b| + R + T.
 
 R equals twice the smaller of the site means of the positive and negative parts of E, expressed as nonnegative magnitudes. It measures what cancels when averaging signed net errors across sites. If every error has the same sign, R vanishes and no redistribution that preserves the scored mean can lower A. T measures cancellation across increments within sites. R has no block dependence. For any gain defined as reference minus candidate, the two expressions for net gain are ∆|b| + ∆R and 4∆P − ∆T.
 
-| Origin | Within G | Within LM | ∆A | ∆ abs(b) | ∆R |
-|---|---|---|---|---|---|
-| NCP 2023 | 110.636 | 99.253 | +0.200158 | +0.007717 | +0.192441 |
-| NCP 2024 | 167.348 | 159.316 | +0.000052 | +0.000052 | 0.000000 |
-| Marand 2022 | 34.247 | 33.580 | −0.000926 | 0.000000 | −0.000926 |
-| Marand 2023 | 62.559 | 59.706 | −0.066326 | +0.000787 | −0.067113 |
+| Origin | ∆Within | ∆MSE | ∆A | ∆ abs(b) | ∆R | Block wins |
+|---|---|---|---|---|---|---|
+| NCP 2023 | +11.3837 | +11.6618 | +0.200158 | +0.007717 | +0.192441 | 35 / 36 |
+| NCP 2024 | +8.0319 | +8.0337 | +0.000052 | +0.000052 | 0.000000 | 3 / 36 |
+| Marand 2022 | +0.6676 | +0.6676 | −0.000926 | 0.000000 | −0.000926 | 6 / 16 |
+| Marand 2023 | +2.8530 | +2.8646 | −0.066326 | +0.000787 | −0.067113 | 8 / 16 |
 
-Table 4. Post-hoc view of F.G minus F.LM. Within-block net MSE is in mm². All gains are in mm. Additional decimals show the numerical identities and carry no claim about instrument accuracy.
+Table 4. F.G minus F.LM, averaged over seeds. Within-block and total MSE gains use mm². Gains in A, absolute bias and R use mm. Wins count blocks above the net MAE tolerance. Rounding is for display only.
 
 ### 8.3   Why the scoring population matters
 
-If a net correction d sums to zero over all histories U, its mean over scored sites S is minus the sum of d over the omitted sites divided by the size of S. At NCP 2024, 15 histories lacked complete labels. For F.G and F.LM, A equalled positive b at recorded precision in each run. Their 0.0000521 mm net difference came entirely from the scored mean. Only 3 of 36 blocks cleared the gain threshold. The other 33 can include ties. At least 21 blocks were complete. If both errors are nonnegative throughout a complete block, equal block means force equal net MAE there. The resampling range was −0.00044 to +0.00075 mm. At NCP 2023, 35 blocks favored it (+0.13864 to +0.26820 mm). Against F at NCP 2024, by contrast, F.LM removed a remainder of 0.007542 mm while increasing the absolute bias by 0.000170 mm. The balance explains its small net gain over F.
+A correction summing to zero on the histories has scored mean equal to minus its sum on omitted sites divided by the number scored. NCP 2024 lacked complete labels at 15 sites. A equalled positive b at recorded precision for F.G and F.LM in every run. Their 0.0000521 mm difference came entirely from the scored mean. The 33 blocks without a win can include ties. At least 21 blocks were complete. If both forecasts have nonnegative errors throughout a complete block, preserving its mean forces equal net MAE there.
+
+Against the different comparator F, F.LM removed 0.007542 mm of R while increasing absolute bias by 0.000170 mm at NCP 2024. That gives a larger net gain of 0.007372 mm.
 
 ### 8.4   Why the time horizon matters
 
-At Marand 2022 all histories were scored. Against D, F.LM improved steps 1 and 4 and worsened steps 2 and 3. The sum of step MAEs fell by 0.663603 mm. Cancellation T fell from 45.694071 to 38.271766 mm. The net gain was therefore 0.663603 − 7.422305 = −6.758702 mm. Improving step accuracy alone can worsen the forecast of net change.
+At Marand 2022, F.LM beat direct ridge D on steps 1 and 4 and lost on 2 and 3. The sum of step MAEs fell by 0.663603 mm, but T fell from 45.694071 to 38.271766 mm. Net gain was 0.663603 − 7.422305 = −6.758702 mm. Differencing cumulative samples also gives an internal endpoint opposite signs in adjacent steps. That endpoint cancels in their sum. T describes forecast errors and cannot identify how much came from interpolation or any physical process.
 
 <!-- page -->
 
@@ -211,9 +215,18 @@ At Marand 2022 all histories were scored. Against D, F.LM improved steps 1 and 4
 
 ### 9.1   A diagnostic for spatial forecast comparisons
 
-The most revealing comparison fixed the background, the between-block forecast and the scoring sites. A change of local training reduced the average within-block squared term four times, yet its net MAE gain changed sign across archives. At Marand 2022 both models shared the same scored bias and the absolute loss still worsened. At NCP 2024 the net gain was entirely a difference in scored means. At NCP 2023 there was appreciable room above the bias bound and the gain persisted across most blocks.
+F.G and F.LM share the same forecast of each block mean on complete histories. On Marand 2022 every history was scored. There, the regional and between-block errors were fixed even after scoring. The within-block improvement of 0.667558 mm² passed fully into total MSE. Yet net MAE increased by 0.000926 mm. The choice between squared and absolute losses alone can change the ranking. Within-block MAE was not the measured component.
 
-These cases suggest a reporting practice. Start from direct temporal baselines. Report the loss of the background, the loss after correction and the gain over a matched message control. Identify the population on which each mean is fixed. For multi-step targets report both the sum of step losses and the loss of the sum. A lower bound computed from future errors can explain a result. It cannot tell a forecaster in advance which model to use.
+| Window | Low, mm | High, mm | Within | Total | Net MAE |
+|---|---|---|---|---|---|
+| NCP 2023 | +0.138642 | +0.268197 | + + + | + + + | + + + |
+| NCP 2024 | −0.000437 | +0.000754 | + + + | + + + | + + + |
+| Marand 2022 | −0.006195 | +0.003676 | − − + | − − + | + − − |
+| Marand 2023 | −0.181806 | +0.040979 | + + + | + + + | − − − |
+
+Table 5. F.G minus F.LM. Low and high are the paired spatial quantiles of net MAE gain. Signs show gains for within-block MSE, total MSE and net MAE in seed order 42, 123 and 2026. Only the first range lies entirely above zero. Neither exercise measures variation across new dates.
+
+Report direct temporal baselines alongside matched controls. Identify the population on which each mean is fixed. For multi-step targets report the sum of step losses and the loss of the sum. A bias bound computed from future errors cannot select a model in advance.
 
 ### 9.2   Why a more flexible choice may still fail
 
@@ -229,23 +242,21 @@ We have two later origins per product, reused locations and overlapping historie
 
 ## 10   Conclusion and research materials
 
-F.LM improved on its background F in all eight origin-metric comparisons. That background itself was sometimes far behind a historical median or direct ridge. Even a smaller within-block squared error at every origin did not imply a consistent improvement in net absolute error. The empirical distinction depends on the background, the support used for scoring and the time scale used to define loss.
+F.LM beat F on both metrics at each later origin. That starting forecast itself lost to direct ridge on net MAE at every origin. Figure 5 shows how far a mean-preserving method can start from the recorded displacement. Neither regional mean agreement nor a reduction in squared error guarantees better absolute error at individual sites.
 
-A future assessment would need new dates or separately admitted products, an explicit decision cost and an issue-time archive to support operational claims. All four origins reported here are now known. We make no claim that a universal spatial scale, an optimal graph or an advance warning rule has been established.
+![Figure 5. The product mean equals minus the signed bias of the zero-change control. Adding the F.LM bias gives the forecast mean. The two signs differ for NCP 2024 and Marand 2022. Markers summarize scored sites at each origin.](figures/bias.svg)
+
+Operational claims would need new dates, an explicit decision cost and archives available at the stated issue dates. This study does not establish a universal spatial scale or an optimal graph.
 
 ### 10.1   What can a reader check?
 
-The accompanying software (InSAR-STFormer 0.19.0) includes the original local protocol, two sets of aggregate results and the training and scoring code. The study ledger records earlier alternatives, errors in the legacy split, changes of input product and failures. Some earlier records are available only as historical summaries. The local freeze has no public timestamp.
+The research release 1.0.0 preserves the 0.19.0 computation. It includes a renamed copy of the locally frozen design, two aggregate archives and the training and evaluation code. The ledger preserves early errors and failures. Some entries survive only as summaries. The local freeze has no public timestamp.
 
-The report builder generates the plots and verifies 472 paired directions in each stage. The two stages have 32 secondary comparisons apiece that repeat primary ones. For the later origins, the builder calculates the two MAE identities in Section 8 for 396 run summaries and 236 paired net differences, including 16 in both families. It checks the results against the aggregate record before writing figures. The forecasting program reads each reference file only after scoring that stage.
+The builder checks 472 paired comparisons per stage, including 32 secondary repeats of primary cells. It also checks the loss identities for 396 later run summaries and 236 later net pairs, including 16 repeats. The forecasting program consults each stage's reference only after scoring.
 
-### 10.2   What the reconstruction reproduced
+### 10.2   Prior internal reconstruction
 
-An internal reconstruction in version 0.18.0 obtained both original products from their providers. It reconstructed all 51 method outputs in a clean environment, using 72 neural fits of 96 updates each across both products. The replay required complete agreement on development decisions before evaluation of the known later dates. Across 14,168 floating fields per stage, the largest absolute difference was zero. The other 4,688 fields per stage also agreed.
-
-Afterward, the project compared point-order digests and prediction digests with its original receipts. All four later origins matched, each with 99 prediction matrices. Those receipts remain outside the distributed software. A reader can check the bundled aggregates and rerun the computational path. Repeating these known dates cannot supply another blind test or authenticate the earlier custody process.
-
-> The spatial reserves were excluded. No new observations entered this report.
+The project's 0.18.0 reconstruction obtained both originals and fitted all methods, including 72 neural fits of 96 updates each. Development checks preceded the known later dates. Project records report zero differences across 14,168 floating-point and 4,688 other fields per stage. All four later site-order and forecast digests matched prior receipts, each covering 99 matrices. These private records are outside this distribution. The bundled arithmetic check cannot authenticate earlier custody or restore a blind test.
 
 <!-- page -->
 
@@ -253,9 +264,9 @@ Afterward, the project compared point-order digests and prediction digests with 
 
 ### 11.1   Reproduction pathways
 
-The root README describes three levels of verification. The table and figure scripts need no provider files. Synthetic inputs exercise both readers and the complete model roster. The strict real replay uses fixed products and a narrow reference environment. This replay recalculates errors on the original observations. Spatial sensitivity intervals in this report come from stored summaries of paired block draws.
+The root README separates offline checks of the supplied summaries, synthetic software tests and a strict replay of the known observations. The reference device was an RTX 4080 with CUDA 12.1 and PyTorch 2.5.1 on Windows. Spatial sensitivity ranges use archived paired block summaries.
 
-The documented reference device was an RTX 4080 with CUDA 12.1 and PyTorch 2.5.1 on Windows. In the internal synthetic comparison, the largest method-level CPU to GPU MAE differences were 0.052599 mm on development and 0.088830 mm on later artificial windows. These numbers describe artificial inputs only. Compare convergence and decisions separately when changing hardware. We have no evidence of numeric equivalence across all devices.
+Previous synthetic comparisons found maximum method MAE differences of 0.052599 mm on development and 0.088830 mm on later artificial windows between local CPU and GPU runs. Across three hosted CPU environments the maximum was 0.101862 mm. No paired direction changed in the hosted comparisons. These observations provide no numerical bound for the real forecasts.
 
 ### 11.2   Data sources and use
 
@@ -263,11 +274,15 @@ The original products are identified in [10] and [12]. The software checks both 
 
 Contains public sector information licensed under the Open Government Licence v3.0. The source register documents the provider terms and differing license metadata for NCP. The distribution excludes the original archives, trained weights, individual predictions and per-site coordinate arrays. It records grid and exclusion boundaries. No provider endorsement is implied.
 
-### 11.3   Review status
+### 11.3   Generative AI use and review status
 
-Separate project tasks reviewed the implementation, isolation, arithmetic and reproduction. External replication and peer review remain outstanding. Generative AI assisted with programming, literature triage, checking calculations and drafting. The post-hoc interpretation used aggregate results. It left the registered decision unchanged.
+The project lead provided the original implementation, set research priorities and restrictions on data use, and controlled when the temporal evaluation could begin. OpenAI Codex and AI subagents assisted extensively with literature search and screening, hypotheses and controls, leakage checks, protocol drafts, code, experimental execution, calculations, interpretation, visualization and report writing. Exact underlying model versions were not consistently recorded.
 
-The original report and figures carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source code carries the MIT license. The original datasets and third-party materials retain their own terms. The project is preparing a software archive and makes no claim of journal publication.
+The language models assisted with research and programming. The forecasting model in Section 5 produced estimates evaluated against archived displacement. Scripts drew the figures from recorded summaries. Synthetic inputs were confined to software and hardware checks. The post-hoc analysis did not change H4.
+
+Separate AI tasks reviewed author-masked material for methods, InSAR interpretation and data consistency. These checks can share blind spots. External peer review and independent team replication remain outstanding. AI tools are not authors. The human author is responsible for the release, including the code, figures, references and interpretation.
+
+The original report and figures carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code uses MIT. Original products and other third-party materials retain their terms.
 
 > Technical report   /   Retrospective temporal evaluation   /   27 December 2026
 
@@ -277,7 +292,7 @@ The original report and figures carry [CC BY 4.0](https://creativecommons.org/li
 
 [1] Peng, M. et al. (2024). Characterization and prediction of InSAR-derived ground motion with ICA-assisted LSTM model. Remote Sensing of Environment 301, 113923. [Article](https://doi.org/10.1016/j.rse.2023.113923)
 
-[2] Wang, Y. et al. (2026). Non-negative matrix factorization-assisted independent component analysis for land subsidence feature decomposition and attribution in Lubei Plain … [title abbreviated]. International Journal of Applied Earth Observation and Geoinformation 146, 105097. [Article](https://doi.org/10.1016/j.jag.2026.105097)
+[2] Wang, Y. et al. (2026). Non-negative matrix factorization-assisted independent component analysis for land subsidence feature decomposition and attribution in Lubei Plain, and further integration with deep learning for subsidence prediction. International Journal of Applied Earth Observation and Geoinformation 146, 105097. [Article](https://doi.org/10.1016/j.jag.2026.105097)
 
 [3] Luo, G. et al. (2026). LGTM: A Time Series Model for Large-Scale Geospatial Land Subsidence Prediction. Remote Sensing 18, 4334. [Article](https://doi.org/10.3390/rs18244334)
 

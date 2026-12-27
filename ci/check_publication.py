@@ -12,13 +12,13 @@ def main() -> None:
         dest = Path(tmp)/"rebuilt"
         subprocess.run([sys.executable, "-I", "-B", "-S", "-X", "utf8",
                         str(ROOT/"research/build.py"), "--out", str(dest)], check=True)
-        for folder, pattern, count in (("figures", "*.svg", 5), ("tables", "*.csv", 3)):
+        for folder, pattern, count in (("figures", "*.svg", 6), ("tables", "*.csv", 4)):
             original = ROOT/"research"/folder
             expected = {p.name: p.read_bytes() for p in original.glob(pattern)}
             actual = {p.name: p.read_bytes() for p in (dest/folder).glob(pattern)}
             if len(expected) != count or expected != actual:
                 raise ValueError(f"Rebuilt {folder} differ")
-    print("Matched five vector figures and three tables byte for byte.")
+    print("Matched six vector figures and four tables byte for byte.")
 
 
 if __name__ == "__main__":

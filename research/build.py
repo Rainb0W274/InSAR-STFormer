@@ -113,8 +113,45 @@ def check_window(w: dict, schedule: dict) -> tuple[list, list, list]:
     return records, pairs, cells
 
 
+def matched(w: dict) -> dict:
+    """Account for changes in spatial support and loss separately, on the scored set."""
+    stats = w["stats"]
+    methods = stats["methods"]
+    left, right = (methods[k] for k in ("F.G", "F.LM"))
+    keys = ("region", "between", "within", "mse", "net", "bias")
+    for method in (left, right):
+        need([s["seed"] for s in method["seeds"]] == [42, 123, 2026], "Seed order")
+        for k in keys:
+            need(abs(mean(method["seeds"], k)-method[k]) <= TOL, "Matched mean")
+    deltas = []
+    for a, b in zip(left["seeds"], right["seeds"], strict=True):
+        d = {k: a[k]-b[k] for k in keys}
+        need(abs(d["region"]+d["between"]+d["within"]-d["mse"]) <= TOL,
+             "Matched squared-error identity")
+        deltas.append(d)
+    change = {k: mean(deltas, k) for k in keys}
+    contrast = stats["primary"]["F.G"]["net"]
+    need(abs(change["net"]-contrast["gain"]) <= TOL and
+         0 <= contrast["block_wins"] <= stats["blocks"] and
+         contrast["low"] <= contrast["high"], "Paired comparison")
+    obs = -methods["zero"]["bias"]
+    need(abs(obs+mean(methods["zero"]["seeds"], "bias")) <= TOL, "Zero control")
+    row = dict(source=w["source"], origin=w["origin"], history=stats["history"],
+               scored=stats["n"], reference="F.G", candidate="F.LM",
+               observed_mean_mm=obs, candidate_mean_mm=obs+right["bias"],
+               candidate_bias_mm=right["bias"], region_gain_mm2=change["region"],
+               between_gain_mm2=change["between"], within_gain_mm2=change["within"],
+               total_gain_mm2=change["mse"], net_gain_mm=change["net"],
+               low_mm=contrast["low"], high_mm=contrast["high"],
+               block_wins=contrast["block_wins"], blocks=stats["blocks"])
+    for seed, delta in zip((42, 123, 2026), deltas, strict=True):
+        for name, key in (("within_mm2", "within"), ("total_mm2", "mse"), ("net_mm", "net")):
+            row[f"gain_{seed}_{name}"] = delta[key]
+    return row
+
+
 def collect() -> tuple[dict, dict]:
-    """Prepare the four paper figures, the summary and the tables used in diagnostics."""
+    """Draw from the original summaries and a checked four-row diagnostic."""
     spec = read("protocol.json")
     p = spec["primary"]
     roster = {"primary": [(p["candidate"], b) for b in p["controls_43"]+p["controls_other"]],
@@ -143,10 +180,13 @@ def collect() -> tuple[dict, dict]:
              not any(r["direction"] == "tie" for r in primary), "Decision changed")
         tables["contrasts.csv"].extend(dict(role=role, **r) for r in rows)
     later = data["test"]
+    diag = [matched(w) for w in later]
+    tables["matched.csv"] = diag
     charts = {"01_design": graphics.design(data["validation"]),
               "02_primary": graphics.contrasts(later, roster["primary"], "primary"),
               "03_secondary": graphics.contrasts(later, roster["secondary"], "secondary"),
-              "04_errors": graphics.errors(later), "overview": graphics.gains(later)}
+              "04_errors": graphics.errors(later), "overview": graphics.gains(diag),
+              "bias": graphics.bias(diag)}
     return charts, tables
 
 
@@ -186,7 +226,8 @@ def main() -> None:
     if args.pdf:
         import typeset
         typeset.render(report, author, charts, out/"report.pdf")
-    print("Checked 944 contrasts, 396 later runs and 236 later net pairs. Wrote five SVG charts.")
+    print("Checked 944 contrasts, 396 later runs and 236 later net pairs. "
+          "Wrote six SVGs and four tables including the four matched comparisons.")
 
 
 if __name__ == "__main__":

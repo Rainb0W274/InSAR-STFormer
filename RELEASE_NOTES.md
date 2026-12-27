@@ -1,18 +1,18 @@
-# InSAR-STFormer 0.19.0 · candidate release notes
+# InSAR-STFormer 1.0.0
 
-*When local gains vanish in 360-day InSAR displacement forecasts*
+**First public research release.** The distribution version identifies the combined software, report and evidence. Its frozen Python package remains at 0.19.0 to preserve the implementation, dependency lock and execution fingerprints validated previously.
 
-## What a reader can verify
+## Results retained
 
-A correction to the within-block forecast reduced its component of squared error in all four later windows. Final 360-day MAE improved in only two, one by about 0.000052 mm. The frozen candidate lost 146 of 368 required primary comparisons. Both regions failed the original criterion.
+Both regions failed the all-controls rule. F.LM improved on F at four later origins on both metrics and lost 146 of 368 primary comparisons across all references. The research narrative reports these failures, the results against simpler methods and the limitations of the retrospective calendar. No new blind test was run.
 
-- [Technical report](research/report.pdf), [Chinese summary](research/SUMMARY.zh.md), [research history](research/evidence.csv), editable text and reproducible graphics.
-- A standard-library report from bundled aggregate records. Full synthetic training and per-device comparison require no provider products.
-- Separate CPU, non-reference Windows CUDA and reference profiles. The existing reference conditions for later windows are unchanged.
-- A read-only GitHub Actions workflow for Windows, Linux and macOS. Main-branch runs compare complete synthetic experiments across all three systems. See [what was actually verified](VALIDATION.md).
+## Changes since the private 0.19.0 review
 
-## Scope
+- The [English](README.md) and [Chinese](README.zh.md) guides distinguish aggregate arithmetic, synthetic experiments and a replay of known dates. The [Chinese summary](research/SUMMARY.zh.md) covers the same examples as the [technical report](research/report.pdf).
+- A [matched comparison table](research/tables/matched.csv) separates within-block MSE, total MSE and net MAE. It preserves per-seed gains and the archived spatial ranges. A [mean change plot](research/figures/bias.svg) shows product and forecast means on identical scoring sites. These are post-hoc views of the existing aggregates. The original results, three prior tables and decision rule are unchanged.
+- Six vector plots and four tables can be regenerated with [the research builder](research/README.md). The [validation record](VALIDATION.md) separates prior hosted CPU checks from this release's offline checks.
+- [AI disclosure](AI_USE.md) documents design, execution, analysis, writing and internal technical checks. Author-masked AI review has shared limitations. No external peer review or independent team replication is claimed.
 
-The software targets a previously evaluated, fixed-archive research problem. The two regions use different displacement components. The later windows are already known. Spatial holdouts, real-time vintage claims and causal explanations are outside scope. The original software uses [MIT](LICENSE). Original research reports and figures use [CC BY 4.0](RIGHTS.md). [Provider attribution](SOURCES.md) remains separate. No raw products, point-level outputs or trained weights are distributed.
+## Scope and reuse
 
-The candidate has undergone an internal, author-masked technical review by three AI agents. The review identified an ambiguity in the eligibility description and a wording error in the example on step losses. Both were corrected. The offline checker now tests the consistency of the receipts, independent of the immutable forecasting implementation. External peer review, public release and DOI registration remain outstanding.
+Only the frozen H4 path is distributed. Product archives, individual predictions, weights, historical run logs and the original custody mechanism are excluded. The earlier calendar and physically broader source containers limit operational claims. Spatial reserves remain excluded. See [sources](SOURCES.md), [rights](RIGHTS.md) and [how to cite this version](CITATION.md). This is an open research software release with a technical report. No journal publication is claimed.

@@ -10,7 +10,9 @@ Place the extracted project at the repository root. The workflow runs for pull r
 | windows-2025 | x86-64 | Yes | Yes | Main / manual |
 | macos-15 | Apple Silicon | Yes | Yes | Main / manual |
 
-The workflow verifies the package manifest and regenerates five SVGs and three CSVs on all three machines. On pushes to main or a manual dispatch, the three complete CPU runs are checked in a separate comparison job. Pull requests run full training on Linux only and do not upload artifacts. These are scheduled checks. Consult individual job logs for the observed outcome. Runner image updates, dependency availability and numerical libraries can vary. Passing a synthetic check does not imply identical floating-point results across machines.
+[Hosted results](hosted-pairs.csv) summarize a prior synthetic-only exercise. The test rows refer to simulated later origins. Training loss differences are shared across stages. [Verification history](../VALIDATION.md) explains the scope.
+
+The workflow verifies the package manifest and regenerates six SVGs and four CSVs on all three machines. On pushes to main or a manual dispatch, the three complete CPU runs are checked in a separate comparison job. Pull requests run full training on Linux only and do not upload artifacts. These are scheduled checks. Consult individual job logs for the observed outcome. Runner image updates, dependency availability and numerical libraries can vary. Passing a synthetic check does not imply identical floating-point results across machines.
 
 ## Run the checks locally
 
